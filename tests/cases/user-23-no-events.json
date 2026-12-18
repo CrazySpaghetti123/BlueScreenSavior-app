@@ -1,0 +1,38 @@
+{
+  "name": "使用者補登：沒有事件紀錄可以比對：計入，但說明無法確認",
+  "crashes": [
+    {
+      "time": "2025-09-26T21:47",
+      "code": "0x50",
+      "dump": "092625-3111-01.dmp",
+      "params": [
+        "0x1",
+        "0x2",
+        "0x3",
+        "0x4"
+      ]
+    }
+  ],
+  "event_log": "unavailable",
+  "user_crashes": [
+    {
+      "time": "2025-10-25",
+      "code": "0x124",
+      "source": "photo"
+    }
+  ],
+  "expect": {
+    "features": {
+      "crash_count": 2
+    },
+    "report": {
+      "html_contains": [
+        "這次沒有事件紀錄可以比對"
+      ],
+      "html_not_contains": [
+        "只有使用者補登"
+      ]
+    }
+  },
+  "now": "2025-11-22T12:13"
+}

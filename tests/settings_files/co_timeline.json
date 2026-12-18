@@ -1,0 +1,1 @@
+{"version": 1, "snapshots": [{"applied_at": "2026-10-01", "cpu": {"pbo": true, "co_per_core": [-30, -30, -20]}}, {"applied_at": "2026-10-21T09:00", "cpu": {"pbo": true, "co_per_core": [-15, -15, -20]}}]}

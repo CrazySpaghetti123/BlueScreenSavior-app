@@ -1,0 +1,51 @@
+{
+  "name": "當機期間設定：多個當機期間取最強的值（CO -30 而非 -15）；同樣強時取當機次數多的期間（boost 都是 100，取 #2）",
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      {
+        "applied_at": "2025-08-23",
+        "cpu": {
+          "pbo": true,
+          "boost_override": 100,
+          "co_all_core": -30
+        }
+      },
+      {
+        "applied_at": "2025-09-22",
+        "cpu": {
+          "pbo": true,
+          "boost_override": 100,
+          "co_all_core": -15
+        }
+      }
+    ]
+  },
+  "crashes": [
+    {
+      "time": "2025-08-27T10:13",
+      "code": "0x50"
+    },
+    {
+      "time": "2025-09-26T10:13",
+      "code": "0x50"
+    },
+    {
+      "time": "2025-09-29T10:13",
+      "code": "0x50"
+    }
+  ],
+  "now": "2025-10-06",
+  "expect": {
+    "features": {
+      "crash_cpu_co": -30,
+      "crash_cpu_co_at": "#1，2025-08-23 起，1 次當機",
+      "crash_cpu_boost": 100,
+      "crash_cpu_boost_at": "#2，2025-09-22 起，2 次當機"
+    },
+    "rules_hit": [
+      "crash-state-cpu-co-strong",
+      "crash-state-cpu-boost"
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+/* Version information block. The including file defines APP_FILE and APP_DESC. */
+#include "version.h"
+1 VERSIONINFO
+FILEVERSION TOOL_VER_NUM
+PRODUCTVERSION TOOL_VER_NUM
+FILEOS 0x40004L
+FILETYPE 0x1L
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040404B0"
+    BEGIN
+      VALUE "FileDescription", APP_DESC
+      VALUE "FileVersion", TOOL_VERSION
+      VALUE "InternalName", APP_FILE
+      VALUE "OriginalFilename", APP_FILE
+      VALUE "ProductName", "BlueScreenSavior"
+      VALUE "ProductVersion", TOOL_VERSION
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x404, 1200
+  END
+END

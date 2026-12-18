@@ -1,0 +1,53 @@
+{
+  "name": "每核心 CO：激進的期間零當機 → 不加分",
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      {
+        "applied_at": "2025-08-23",
+        "cpu": {
+          "pbo": true,
+          "co_per_core": [
+            -30,
+            -30
+          ]
+        }
+      },
+      {
+        "applied_at": "2025-09-22",
+        "cpu": {
+          "pbo": true,
+          "co_per_core": [
+            0,
+            0
+          ]
+        }
+      }
+    ]
+  },
+  "crashes": [
+    {
+      "time": "2025-09-26T10:13",
+      "code": "0x50"
+    },
+    {
+      "time": "2025-09-29T10:13",
+      "code": "0x50"
+    }
+  ],
+  "now": "2025-10-06",
+  "expect": {
+    "rules_not_hit": [
+      "crash-state-cpu-co-core-mild",
+      "crash-state-cpu-co-core-strong",
+      "crash-state-cpu-co-mild",
+      "crash-state-cpu-co-strong"
+    ],
+    "features": {
+      "crash_cpu_co_core_min": null,
+      "crash_cpu_co_core_dist": null,
+      "crash_cpu_co_core_at": null,
+      "crash_cpu_co": null
+    }
+  }
+}

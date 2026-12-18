@@ -1,0 +1,5 @@
+{
+  "name": "構造特徵：0x124 WHEA",
+  "features": { "code": "0x124" },
+  "expect": { "top_cause": "cpu_instability", "min_level": "medium", "rules_hit": ["whea-124"] }
+}

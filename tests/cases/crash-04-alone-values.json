@@ -1,0 +1,91 @@
+{
+  "name": "當機期間設定：pbo_limits auto／manual／motherboard、profile jedec／manual、ratio auto／手動值、vcore 單獨出現（各期都有當機）→ 不加分",
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      {
+        "applied_at": "2025-08-23",
+        "ram": {
+          "profile": "jedec"
+        },
+        "cpu": {
+          "pbo_limits": "auto",
+          "ratio": "auto"
+        }
+      },
+      {
+        "applied_at": "2025-09-06",
+        "ram": {
+          "profile": "manual",
+          "freq": 3466
+        },
+        "cpu": {
+          "pbo_limits": "manual",
+          "ratio": 47.5,
+          "vcore": 1.3
+        }
+      },
+      {
+        "applied_at": "2025-09-22",
+        "ram": {
+          "profile": "manual",
+          "freq": 3466
+        },
+        "cpu": {
+          "pbo_limits": "motherboard",
+          "ratio": "auto",
+          "vcore": "auto"
+        }
+      }
+    ]
+  },
+  "crashes": [
+    {
+      "time": "2025-08-27T10:13",
+      "code": "0x50"
+    },
+    {
+      "time": "2025-09-11T10:13",
+      "code": "0x50"
+    },
+    {
+      "time": "2025-09-26T10:13",
+      "code": "0x50"
+    }
+  ],
+  "now": "2025-10-06",
+  "expect": {
+    "scores": {
+      "memory_instability": 0,
+      "gpu_instability": 0
+    },
+    "rules_not_hit": [
+      "crash-state-cpu-boost",
+      "crash-state-cpu-co-mild",
+      "crash-state-cpu-co-strong",
+      "crash-state-ram-profile",
+      "crash-state-gpu-oc",
+      "crash-state-gpu-undervolt"
+    ],
+    "effective": {
+      "crash-state-cpu-boost": 0,
+      "crash-state-cpu-co-mild": 0,
+      "crash-state-cpu-co-strong": 0,
+      "crash-state-ram-profile": 0,
+      "crash-state-gpu-oc": 0,
+      "crash-state-gpu-undervolt": 0
+    },
+    "features": {
+      "crash_cpu_boost": null,
+      "crash_cpu_boost_at": null,
+      "crash_cpu_co": null,
+      "crash_cpu_co_at": null,
+      "crash_ram_profile": null,
+      "crash_ram_profile_at": null,
+      "crash_gpu_oc": null,
+      "crash_gpu_oc_at": null,
+      "crash_gpu_undervolt": null,
+      "crash_gpu_undervolt_at": null
+    }
+  }
+}

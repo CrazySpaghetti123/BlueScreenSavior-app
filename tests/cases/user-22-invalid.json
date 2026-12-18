@@ -1,0 +1,56 @@
+{
+  "name": "使用者補登：第 2 筆格式錯誤：整份不使用，診斷照常完成",
+  "crashes": [
+    {
+      "time": "2025-09-26T21:47",
+      "code": "0x50",
+      "dump": "092625-3111-01.dmp",
+      "params": [
+        "0x1",
+        "0x2",
+        "0x3",
+        "0x4"
+      ]
+    }
+  ],
+  "live": true,
+  "events": [
+    {
+      "time": "2025-09-26T21:47",
+      "code": "0x50",
+      "dump": "092625-3111-01.dmp",
+      "params": [
+        "0x1",
+        "0x2",
+        "0x3",
+        "0x4"
+      ]
+    }
+  ],
+  "user_crashes": [
+    {
+      "time": "2025-10-25",
+      "code": "0x124",
+      "source": "photo"
+    },
+    {
+      "time": "2025-10-26",
+      "code": "ABC",
+      "source": "photo"
+    }
+  ],
+  "expect": {
+    "features": {
+      "crash_count": 1
+    },
+    "user_crash_errors": [
+      "第 2 筆補登的 code"
+    ],
+    "report": {
+      "html_contains": [
+        "crashes.json）有錯誤，這次沒有使用任何補登"
+      ]
+    }
+  },
+  "now": "2025-11-22T12:13"
+}

@@ -1,0 +1,54 @@
+{
+  "name": "快照脈絡：窗口在最後一組中間：天數從窗口結束後起算",
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      {
+        "applied_at": "2025-08-01",
+        "ram": {
+          "freq": 3466
+        }
+      },
+      {
+        "applied_at": "2025-08-15",
+        "ram": {
+          "freq": 3200
+        }
+      },
+      {
+        "applied_at": "2025-09-01",
+        "date_precision": "month",
+        "ram": {
+          "freq": 3200
+        }
+      }
+    ]
+  },
+  "crashes": [
+    {
+      "time": "2025-08-05T10:00",
+      "code": "0x50"
+    },
+    {
+      "time": "2025-09-20T10:00",
+      "code": "0x50"
+    }
+  ],
+  "now": "2025-10-11",
+  "expect": {
+    "rules_hit": [
+      "settings-ram-fixed"
+    ],
+    "features": {
+      "latest_crash_count": 0,
+      "latest_days": 10,
+      "latest_date": "2025-08-15（天數從 2025-09 結束後起算）"
+    },
+    "report": {
+      "html_contains": [
+        "合計：57 天，0 次當機，另有 1 次未計入",
+        "（合計 0 次當機，另有 1 次未計入）"
+      ]
+    }
+  }
+}

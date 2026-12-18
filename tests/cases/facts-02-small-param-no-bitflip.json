@@ -1,0 +1,17 @@
+{
+  "name": "構造事實：小數值參數不能判定為位元翻轉",
+  "facts": {
+    "code": "0x50",
+    "params": ["0x2", "0x0", "0x2", "0x0"],
+    "drivers": [
+      { "name": "ntoskrnl.exe", "base": "0xfffff80000000000", "size": "0x1450000" },
+      { "name": "hal.dll",      "base": "0xfffff80001800000", "size": "0x6000" },
+      { "name": "nvlddmkm.sys", "base": "0xfffff80010000000", "size": "0x5000000" }
+    ]
+  },
+  "expect": {
+    "top_cause": "none",
+    "rules_not_hit": ["bitflip-addr", "irql-in-os"],
+    "features": { "bitflip": false, "fault_module": null }
+  }
+}

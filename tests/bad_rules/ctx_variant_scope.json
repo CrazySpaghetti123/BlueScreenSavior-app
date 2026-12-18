@@ -1,0 +1,37 @@
+{
+  "_note": "錯誤處理測試：變體使用其他範圍的特徵",
+  "rules": [
+    {
+      "id": "ctx-bad-rule",
+      "scope": "settings",
+      "when": [
+        {
+          "feature": "latest_days",
+          "op": "gte",
+          "value": 1
+        }
+      ],
+      "effects": [
+        {
+          "cause": "memory_instability",
+          "score": 10
+        }
+      ],
+      "evidence": {
+        "zh-TW": "測試用"
+      },
+      "evidence_variants": [
+        {
+          "when": {
+            "feature": "bitflip",
+            "op": "eq",
+            "value": true
+          },
+          "evidence": {
+            "zh-TW": "x"
+          }
+        }
+      ]
+    }
+  ]
+}

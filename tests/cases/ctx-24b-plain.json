@@ -1,0 +1,47 @@
+{
+  "name": "快照脈絡：重置後記憶體變激進，開始當機（沒有事件，分數相同、文字照舊）",
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      {
+        "applied_at": "2025-09-22",
+        "ram": {
+          "freq": 3200
+        }
+      },
+      {
+        "applied_at": "2025-10-06",
+        "ram": {
+          "freq": 3466
+        }
+      }
+    ]
+  },
+  "crashes": [
+    {
+      "time": "2025-10-11T10:13",
+      "code": "0x50"
+    }
+  ],
+  "now": "2025-10-13",
+  "expect": {
+    "rules_hit": [
+      "settings-ram-onset"
+    ],
+    "scores": {
+      "cpu_instability": -20,
+      "memory_instability": 40,
+      "gpu_instability": 0
+    },
+    "features": {},
+    "report": {
+      "html_contains": [
+        "2025-10-06 只改了記憶體設定"
+      ],
+      "html_not_contains": [
+        "記錄到的記憶體設定變激進（freq 3200→3466）",
+        "BIOS 更新重置"
+      ]
+    }
+  }
+}

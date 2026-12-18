@@ -1,0 +1,37 @@
+{
+  "name": "當機期間設定：#1、#2 合併成同一群組，但 boost 只記在零當機的 #1 → 以期間為單位，沒有值",
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      {
+        "applied_at": "2025-08-23",
+        "cpu": {
+          "pbo": true,
+          "boost_override": 100
+        }
+      },
+      {
+        "applied_at": "2025-09-22",
+        "cpu": {
+          "pbo": true
+        }
+      }
+    ]
+  },
+  "crashes": [
+    {
+      "time": "2025-09-26T10:13",
+      "code": "0x50"
+    }
+  ],
+  "now": "2025-10-06",
+  "expect": {
+    "rules_not_hit": [
+      "crash-state-cpu-boost"
+    ],
+    "features": {
+      "crash_cpu_boost": null,
+      "crash_cpu_boost_at": null
+    }
+  }
+}

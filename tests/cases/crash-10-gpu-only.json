@@ -1,0 +1,55 @@
+{
+  "name": "當機期間設定：不跨元件連坐——只有 gpu.oc 為 on → 只有顯示卡 +5，CPU 與記憶體不變",
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      {
+        "applied_at": "2025-09-22",
+        "gpu": {
+          "oc": true
+        }
+      }
+    ]
+  },
+  "crashes": [
+    {
+      "time": "2025-09-26T10:13",
+      "code": "0x50"
+    },
+    {
+      "time": "2025-09-29T10:13",
+      "code": "0x50"
+    }
+  ],
+  "now": "2025-10-06",
+  "expect": {
+    "top_cause": "gpu_instability",
+    "scores": {
+      "gpu_instability": 5,
+      "cpu_instability": 0,
+      "memory_instability": 0
+    },
+    "rules_hit": [
+      "crash-state-gpu-oc"
+    ],
+    "rules_not_hit": [
+      "crash-state-gpu-undervolt"
+    ],
+    "effective": {
+      "crash-state-gpu-oc": 5
+    },
+    "features": {
+      "crash_gpu_oc": true,
+      "crash_gpu_oc_at": "#1，2025-09-22 起，2 次當機",
+      "crash_gpu_undervolt": null
+    },
+    "report": {
+      "html_contains": [
+        "當機期間（#1，2025-09-22 起，2 次當機）的顯示卡有超頻（gpu.oc 為 on）"
+      ],
+      "text_contains": [
+        "顯示卡有超頻"
+      ]
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "name": "各自的最後一次改動：觀察終點不確定時，即使之後另有記憶體改動也不判斷改善",
+  "crashes": [
+    {
+      "time": "2025-08-27T10:13",
+      "code": "0x50",
+      "dump": "c0.dmp",
+      "params": [
+        "0x1",
+        "0x0",
+        "0x2",
+        "0x0"
+      ]
+    },
+    {
+      "time": "2025-09-01T10:13",
+      "code": "0x50",
+      "dump": "c1.dmp",
+      "params": [
+        "0x1",
+        "0x0",
+        "0x2",
+        "0x0"
+      ]
+    }
+  ],
+  "end_known": false,
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      {
+        "applied_at": "2025-08-23",
+        "ram": {
+          "freq": 3466
+        },
+        "cpu": {
+          "pbo": true,
+          "co_all_core": -30
+        },
+        "gpu": {
+          "oc": true,
+          "core_offset": 180
+        }
+      },
+      {
+        "applied_at": "2025-09-22",
+        "ram": {
+          "freq": 3466
+        },
+        "cpu": {
+          "pbo": true,
+          "co_all_core": 0
+        },
+        "gpu": {
+          "oc": true,
+          "core_offset": 180
+        }
+      },
+      {
+        "applied_at": "2025-10-22",
+        "ram": {
+          "freq": 3200
+        },
+        "cpu": {
+          "pbo": true,
+          "co_all_core": 0
+        },
+        "gpu": {
+          "oc": true,
+          "core_offset": 180
+        }
+      }
+    ]
+  },
+  "now": "2025-11-21",
+  "expect": {
+    "rules_not_hit": [
+      "settings-cpu-fixed",
+      "settings-ram-fixed"
+    ]
+  }
+}

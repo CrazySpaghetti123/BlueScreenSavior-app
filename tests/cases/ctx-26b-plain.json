@@ -1,0 +1,51 @@
+{
+  "name": "快照脈絡：重置後記憶體變保守，仍然當機（沒有事件，分數相同、文字照舊）",
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      {
+        "applied_at": "2025-09-22",
+        "ram": {
+          "freq": 3466
+        }
+      },
+      {
+        "applied_at": "2025-10-06",
+        "ram": {
+          "freq": 3200
+        }
+      }
+    ]
+  },
+  "crashes": [
+    {
+      "time": "2025-09-26T10:13",
+      "code": "0x1A"
+    },
+    {
+      "time": "2025-10-11T10:13",
+      "code": "0x1A"
+    }
+  ],
+  "now": "2025-10-13",
+  "expect": {
+    "rules_hit": [
+      "settings-ram-still"
+    ],
+    "scores": {
+      "cpu_instability": 0,
+      "memory_instability": 10,
+      "gpu_instability": 0
+    },
+    "features": {},
+    "report": {
+      "html_contains": [
+        "2025-10-06 已經把記憶體調保守"
+      ],
+      "html_not_contains": [
+        "記錄到的記憶體設定已經變保守（freq 3466→3200），之後仍當機 1 次",
+        "BIOS 更新重置"
+      ]
+    }
+  }
+}

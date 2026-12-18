@@ -1,0 +1,33 @@
+{
+  "name": "使用者補登：dump 與事件紀錄都沒有藍屏：只用補登也能診斷",
+  "live": true,
+  "events": [],
+  "user_crashes": [
+    {
+      "time": "2025-10-25",
+      "code": "0x124",
+      "source": "photo"
+    }
+  ],
+  "expect": {
+    "features": {
+      "crash_count": 1
+    },
+    "rules_hit": [
+      "whea-124"
+    ],
+    "report": {
+      "html_contains": [
+        "這份報告只用使用者補登的藍屏",
+        "所有藍屏都來自使用者補登"
+      ],
+      "html_not_contains": [
+        "只用 Windows 事件紀錄"
+      ],
+      "text_contains": [
+        "所有藍屏都來自使用者補登"
+      ]
+    }
+  },
+  "now": "2025-11-22T12:13"
+}

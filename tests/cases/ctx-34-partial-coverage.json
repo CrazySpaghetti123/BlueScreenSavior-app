@@ -1,0 +1,47 @@
+{
+  "name": "快照脈絡：事件紀錄從月中開始：以該月 1 日判定次數狀態，偏向保守",
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      {
+        "applied_at": "2025-08-01",
+        "ram": {
+          "freq": 3200
+        }
+      },
+      {
+        "applied_at": "2025-09-01",
+        "date_precision": "month",
+        "ram": {
+          "freq": 3466
+        }
+      }
+    ]
+  },
+  "crashes": [
+    {
+      "time": "2025-10-05T10:00",
+      "code": "0x50",
+      "dump": "a.dmp"
+    }
+  ],
+  "now": "2025-10-11",
+  "events": [
+    {
+      "time": "2025-10-05T10:01",
+      "code": "0x50",
+      "dump": "a.dmp"
+    }
+  ],
+  "coverage_from": "2025-09-15",
+  "expect": {
+    "rules_not_hit": [
+      "settings-ram-onset",
+      "settings-cpu-onset",
+      "settings-multi-onset"
+    ],
+    "features": {
+      "onset_quiet_days": null
+    }
+  }
+}

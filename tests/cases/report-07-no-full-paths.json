@@ -1,0 +1,51 @@
+{
+  "name": "報告：完整路徑與 C:\\Users 不出現在任何報告中，只留檔名",
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      {
+        "applied_at": "2025-09-22",
+        "ram": {
+          "freq": 3200
+        }
+      }
+    ]
+  },
+  "crashes": [
+    {
+      "time": "2025-09-23T10:13",
+      "code": "0x50",
+      "dump": "C:\\Users\\SomeUser\\Desktop\\dumps\\100226-1-01.dmp"
+    }
+  ],
+  "events": [
+    {
+      "time": "2025-09-23T10:14",
+      "code": "0x50",
+      "dump": "100226-1-01.dmp"
+    },
+    {
+      "time": "2025-09-24T10:14",
+      "code": "0x0A",
+      "dump": "C:\\Users\\SomeUser\\gone.dmp"
+    }
+  ],
+  "now": "2025-09-26",
+  "expect": {
+    "report": {
+      "anonymize": false,
+      "html_contains": [
+        "100226-1-01.dmp",
+        "gone.dmp"
+      ],
+      "html_not_contains": [
+        "C:\\Users",
+        "SomeUser"
+      ],
+      "text_not_contains": [
+        "C:\\Users",
+        "SomeUser"
+      ]
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "_note": "測試用設定紀錄：頂層 _note 與每筆 extra 必須原樣保留",
+  "version": 1,
+  "snapshots": [
+    {
+      "applied_at": "2026-09-01",
+      "label": "預設",
+      "ram": { "profile": "jedec", "freq": 3200, "tcl": 16 },
+      "cpu": { "pbo": false },
+      "note": "出廠設定"
+    },
+    {
+      "applied_at": "2026-10-01T21:30",
+      "label": "超頻",
+      "ram": { "profile": "manual", "freq": 3466, "tcl": 18 },
+      "cpu": { "pbo": true, "pbo_limits": "auto", "boost_override": 100, "co_all_core": -15 },
+      "gpu": { "oc": true, "core_offset": 180 },
+      "extra": { "pbo_setup": "PBO Limits=Motherboard（論壇建議），Max CPU Boost Clock Override +100MHz", "memo": "第二行\n含換行" },
+      "note": "改完後兩週內藍屏兩次"
+    }
+  ]
+}

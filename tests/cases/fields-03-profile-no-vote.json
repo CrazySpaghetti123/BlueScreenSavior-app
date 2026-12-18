@@ -1,0 +1,44 @@
+{
+  "name": "新欄位：RAM profile xmp→manual 方向不明、不投票，同時 freq 3600→3466，RAM 方向由頻率決定為保守",
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      {
+        "applied_at": "2025-08-23",
+        "ram": {
+          "profile": "xmp",
+          "freq": 3600,
+          "tcl": 18
+        }
+      },
+      {
+        "applied_at": "2025-09-22",
+        "ram": {
+          "profile": "manual",
+          "freq": 3466,
+          "tcl": 18
+        }
+      }
+    ]
+  },
+  "crashes": [
+    {
+      "time": "2025-09-01T10:13",
+      "code": "0x50"
+    },
+    {
+      "time": "2025-09-11T10:13",
+      "code": "0x1A"
+    }
+  ],
+  "now": "2025-11-06",
+  "expect": {
+    "rules_hit": [
+      "settings-ram-fixed"
+    ],
+    "features": {
+      "latest_ram_direction": "conservative",
+      "latest_diff": "freq 3600→3466、profile xmp→manual"
+    }
+  }
+}

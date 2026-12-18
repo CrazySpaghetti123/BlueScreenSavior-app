@@ -1,0 +1,24 @@
+{
+  "name": "設定：分析複製出來的資料夾時觀察終點不確定，不判斷「改回去就好了」",
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      { "applied_at": "2025-09-22", "ram": { "freq": 3200, "tcl": 16 } },
+      { "applied_at": "2025-10-06", "ram": { "freq": 3466, "tcl": 18 } },
+      { "applied_at": "2025-10-16", "ram": { "freq": 3200, "tcl": 16 } }
+    ]
+  },
+  "crashes": [
+    { "time": "2025-10-10T10:13", "code": "0x50" },
+    { "time": "2025-10-11T11:13", "code": "0x0A" },
+    { "time": "2025-10-12T12:13", "code": "0x0A" }
+  ],
+  "now": "2025-11-01",
+  "end_known": false,
+  "expect": {
+    "rules_hit": ["settings-ram-onset"],
+    "rules_not_hit": ["settings-ram-fixed", "settings-ram-still"],
+    "scores": { "memory_instability": 40, "cpu_instability": -20 },
+    "features": { "latest_days": null, "latest_crash_count": 0, "prev_crash_count": 3, "latest_ram_direction": "conservative" }
+  }
+}

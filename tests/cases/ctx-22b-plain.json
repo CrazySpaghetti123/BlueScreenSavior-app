@@ -1,0 +1,55 @@
+{
+  "name": "快照脈絡：重置後多組設定改變，開始當機（沒有事件，分數相同、文字照舊）",
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      {
+        "applied_at": "2025-09-22",
+        "ram": {
+          "freq": 3200
+        },
+        "cpu": {
+          "pbo": false,
+          "co_all_core": 0
+        }
+      },
+      {
+        "applied_at": "2025-10-06",
+        "ram": {
+          "freq": 3466
+        },
+        "cpu": {
+          "pbo": true,
+          "co_all_core": -20
+        }
+      }
+    ]
+  },
+  "crashes": [
+    {
+      "time": "2025-10-11T10:13",
+      "code": "0x50"
+    }
+  ],
+  "now": "2025-10-13",
+  "expect": {
+    "rules_hit": [
+      "settings-multi-onset"
+    ],
+    "scores": {
+      "cpu_instability": 20,
+      "memory_instability": 15,
+      "gpu_instability": 0
+    },
+    "features": {},
+    "report": {
+      "html_contains": [
+        "2025-10-06 同時改了 2 組設定"
+      ],
+      "html_not_contains": [
+        "BIOS 更新重置的同一筆紀錄有 2 組設定改變",
+        "BIOS 更新重置"
+      ]
+    }
+  }
+}

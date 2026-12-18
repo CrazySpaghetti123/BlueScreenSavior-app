@@ -1,0 +1,31 @@
+{
+  "_note": "migrate test fixture",
+  "version": 1,
+  "snapshots": [
+    {
+      "applied_at": "2026-09-01",
+      "label": "first",
+      "cpu": { "pbo": true },
+      "extra": { "pbo_setup": "PBO Limits=Motherboard, Boost +100 (free text, must not be parsed)" },
+      "note": "KEEP-NOTE-1 free text mentions PBO Limits=Motherboard"
+    },
+    {
+      "applied_at": "2026-10-12",
+      "cpu": { "pbo": true, "co_all_core": -15 },
+      "extra": { "pbo_limits": "Motherboard", "max_cpu_boost_clock_override": "+100 MHz", "ram_model": "KEEP-EXTRA-2" },
+      "note": "KEEP-NOTE-2"
+    },
+    {
+      "applied_at": "2026-10-21T09:00",
+      "cpu": { "pbo": false, "co_all_core": 0, "boost_override": 50 },
+      "extra": { "PBO_Limits": "Auto", "max_cpu_boost_clock_override": "+100 MHz", "cpu_ratio": "47.5x" },
+      "note": "KEEP-NOTE-3"
+    },
+    {
+      "applied_at": "2026-11-01",
+      "cpu": { "pbo": false },
+      "extra": { "boost_override": "Auto", "memory_profile": "XMP" },
+      "note": "KEEP-NOTE-4"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "name": "重建預覽：去識別化報告保留預覽，不含快照的自由文字",
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      {
+        "applied_at": "2025-09-22",
+        "label": "SECRET-LABEL",
+        "note": "SECRET-NOTE",
+        "ram": {
+          "freq": 3200
+        }
+      }
+    ]
+  },
+  "crashes": [
+    {
+      "time": "2025-09-26T21:47",
+      "code": "0x50",
+      "dump": "C:\\Users\\SECRET-USER\\a.dmp",
+      "params": [
+        "0xfffff903b71c2d3f",
+        "0x10",
+        "0xfffff801002b89ce",
+        "0x0"
+      ],
+      "drivers": [
+        {
+          "name": "ntoskrnl.exe",
+          "base": "0xfffff80100000000",
+          "size": "0x1000000"
+        }
+      ]
+    }
+  ],
+  "now": "2025-09-27",
+  "expect": {
+    "report": {
+      "anonymize": true,
+      "html_contains": [
+        "<div class=\"bsod\"><p>依當機紀錄重建的示意畫面，不是原始藍屏截圖</p>",
+        "*** 出錯模組：ntoskrnl.exe",
+        "dump（a.dmp）"
+      ],
+      "html_not_contains": [
+        "SECRET-LABEL",
+        "SECRET-NOTE",
+        "SECRET-USER",
+        "<details class=\"rebuilt\"><summary>",
+        "證實",
+        "佐證"
+      ],
+      "text_not_contains": [
+        "藍屏重建預覽",
+        "*** STOP",
+        "重建的示意畫面"
+      ]
+    }
+  }
+}

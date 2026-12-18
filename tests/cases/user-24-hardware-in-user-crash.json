@@ -1,0 +1,67 @@
+{
+  "name": "使用者補登：同一時間的硬體錯誤重開機歸給補登，不重複計算",
+  "crashes": [
+    {
+      "time": "2025-09-26T21:47",
+      "code": "0x50",
+      "dump": "092625-3111-01.dmp",
+      "params": [
+        "0x1",
+        "0x2",
+        "0x3",
+        "0x4"
+      ]
+    }
+  ],
+  "live": true,
+  "events": [
+    {
+      "time": "2025-09-26T21:47",
+      "code": "0x50",
+      "dump": "092625-3111-01.dmp",
+      "params": [
+        "0x1",
+        "0x2",
+        "0x3",
+        "0x4"
+      ]
+    }
+  ],
+  "system_events": [
+    {
+      "time": "2025-10-25T20:18",
+      "kind": "kp41"
+    },
+    {
+      "time": "2025-10-25T20:18",
+      "kind": "e6008"
+    },
+    {
+      "time": "2025-10-25T20:18",
+      "kind": "whea18"
+    }
+  ],
+  "user_crashes": [
+    {
+      "time": "2025-10-25T20:13",
+      "code": "0x1A",
+      "source": "photo"
+    }
+  ],
+  "expect": {
+    "features": {
+      "crash_count": 2,
+      "hw_reset_count": 0
+    },
+    "report": {
+      "html_contains": [
+        "同時記有處理器硬體錯誤",
+        "事件紀錄只有不正常關機，沒有這次藍屏"
+      ],
+      "html_not_contains": [
+        "造成重開機"
+      ]
+    }
+  },
+  "now": "2025-11-22T12:13"
+}

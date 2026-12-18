@@ -1,0 +1,55 @@
+{
+  "name": "使用者補登：同一時刻已有不同代碼：不計入並提醒檢查",
+  "crashes": [
+    {
+      "time": "2025-09-26T21:47",
+      "code": "0x50",
+      "dump": "092625-3111-01.dmp",
+      "params": [
+        "0x1",
+        "0x2",
+        "0x3",
+        "0x4"
+      ]
+    }
+  ],
+  "live": true,
+  "events": [
+    {
+      "time": "2025-09-26T21:47",
+      "code": "0x50",
+      "dump": "092625-3111-01.dmp",
+      "params": [
+        "0x1",
+        "0x2",
+        "0x3",
+        "0x4"
+      ]
+    }
+  ],
+  "user_crashes": [
+    {
+      "time": "2025-09-26T21:43",
+      "code": "0x124",
+      "source": "photo"
+    }
+  ],
+  "expect": {
+    "features": {
+      "crash_count": 1
+    },
+    "rules_not_hit": [
+      "whea-124"
+    ],
+    "user_crash_status": [
+      "conflict"
+    ],
+    "report": {
+      "html_contains": [
+        "不同代碼",
+        "請檢查停止代碼或時間"
+      ]
+    }
+  },
+  "now": "2025-11-22T12:13"
+}

@@ -1,0 +1,33 @@
+{
+  "name": "使用者補登：和事件紀錄重複：重開機後 48 小時內寫入的算同一次",
+  "live": true,
+  "events": [
+    {
+      "time": "2025-09-28T20:13",
+      "code": "0x50",
+      "dump": "092825-3111-01.dmp",
+      "params": [
+        "0x1",
+        "0x2",
+        "0x3",
+        "0x4"
+      ]
+    }
+  ],
+  "user_crashes": [
+    {
+      "time": "2025-09-26T21:13",
+      "code": "0x50",
+      "source": "photo"
+    }
+  ],
+  "expect": {
+    "features": {
+      "crash_count": 1
+    },
+    "user_crash_status": [
+      "duplicate"
+    ]
+  },
+  "now": "2025-11-22T12:13"
+}

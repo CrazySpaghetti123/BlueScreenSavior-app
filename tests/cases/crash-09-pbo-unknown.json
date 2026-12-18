@@ -1,0 +1,42 @@
+{
+  "name": "當機期間設定：PBO 未知時照算（Boost +100 → CPU +10）；CO -5 未達門檻不加分",
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      {
+        "applied_at": "2025-09-22",
+        "cpu": {
+          "boost_override": 100,
+          "co_all_core": -5
+        }
+      }
+    ]
+  },
+  "crashes": [
+    {
+      "time": "2025-09-26T10:13",
+      "code": "0x50"
+    }
+  ],
+  "now": "2025-10-06",
+  "expect": {
+    "scores": {
+      "cpu_instability": 10
+    },
+    "rules_hit": [
+      "crash-state-cpu-boost"
+    ],
+    "rules_not_hit": [
+      "crash-state-cpu-co-mild",
+      "crash-state-cpu-co-strong"
+    ],
+    "effective": {
+      "crash-state-cpu-boost": 10
+    },
+    "features": {
+      "crash_cpu_boost": 100,
+      "crash_cpu_boost_at": "#1，2025-09-22 起，1 次當機",
+      "crash_cpu_co": -5
+    }
+  }
+}

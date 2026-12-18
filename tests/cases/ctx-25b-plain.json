@@ -1,0 +1,47 @@
+{
+  "name": "快照脈絡：重置後記憶體變保守，不再當機（沒有事件，分數相同、文字照舊）",
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      {
+        "applied_at": "2025-09-22",
+        "ram": {
+          "freq": 3466
+        }
+      },
+      {
+        "applied_at": "2025-10-11",
+        "ram": {
+          "freq": 3200
+        }
+      }
+    ]
+  },
+  "crashes": [
+    {
+      "time": "2025-09-26T10:13",
+      "code": "0x50"
+    }
+  ],
+  "now": "2025-10-21",
+  "expect": {
+    "rules_hit": [
+      "settings-ram-fixed"
+    ],
+    "scores": {
+      "cpu_instability": -30,
+      "memory_instability": 40,
+      "gpu_instability": 0
+    },
+    "features": {},
+    "report": {
+      "html_contains": [
+        "2025-10-11 只把記憶體調保守"
+      ],
+      "html_not_contains": [
+        "記錄到的記憶體設定變保守（freq 3466→3200）",
+        "BIOS 更新重置"
+      ]
+    }
+  }
+}

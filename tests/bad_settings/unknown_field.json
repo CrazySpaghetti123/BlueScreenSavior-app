@@ -1,0 +1,7 @@
+{
+  "_note": "錯誤處理測試：ram 裡的 tCL 應寫成小寫 tcl",
+  "version": 1,
+  "snapshots": [
+    { "applied_at": "2026-10-01", "ram": { "freq": 3200, "tCL": 16 } }
+  ]
+}

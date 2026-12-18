@@ -1,0 +1,53 @@
+{
+  "name": "每核心 CO：mild 段加 5 分；未知核心寫進證據；PBO Limits motherboard 只附註",
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      {
+        "applied_at": "2025-09-22",
+        "cpu": {
+          "pbo": true,
+          "pbo_limits": "motherboard",
+          "co_per_core": [
+            -24,
+            null,
+            -10,
+            5
+          ]
+        }
+      }
+    ]
+  },
+  "crashes": [
+    {
+      "time": "2025-09-26T10:13",
+      "code": "0x50"
+    },
+    {
+      "time": "2025-09-29T10:13",
+      "code": "0x50"
+    }
+  ],
+  "now": "2025-10-06",
+  "expect": {
+    "scores": {
+      "cpu_instability": 5
+    },
+    "rules_hit": [
+      "crash-state-cpu-co-core-mild"
+    ],
+    "rules_not_hit": [
+      "crash-state-cpu-co-core-strong",
+      "crash-state-cpu-co-mild",
+      "crash-state-cpu-co-strong"
+    ],
+    "effective": {
+      "crash-state-cpu-co-core-mild": 5
+    },
+    "features": {
+      "crash_cpu_co_core_min": -24,
+      "crash_cpu_co_core_dist": "共 4 核：-24×1、-10×1、5×1、未知×1",
+      "crash_cpu_co_core_at": "#1，2025-09-22 起，2 次當機；同期 PBO Limits：motherboard"
+    }
+  }
+}

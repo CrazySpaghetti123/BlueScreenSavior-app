@@ -1,0 +1,66 @@
+{
+  "name": "硬體事件：硬體錯誤重開機在最後一次改動之前，照常判斷已改善",
+  "live": true,
+  "coverage_from": "2024-12-23",
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      {
+        "applied_at": "2025-08-23",
+        "cpu": {
+          "pbo": true,
+          "co_all_core": -30
+        }
+      },
+      {
+        "applied_at": "2025-09-22",
+        "cpu": {
+          "pbo": true,
+          "co_all_core": -10
+        }
+      }
+    ]
+  },
+  "events": [
+    {
+      "time": "2025-09-07T10:52",
+      "code": "0x50",
+      "dump": "a.dmp",
+      "params": [
+        "0x1",
+        "0x0",
+        "0x2",
+        "0x0"
+      ]
+    }
+  ],
+  "now": "2025-10-02",
+  "system_events": [
+    {
+      "time": "2025-08-27T10:13",
+      "kind": "kp41"
+    },
+    {
+      "time": "2025-08-27T10:13",
+      "kind": "e6008"
+    },
+    {
+      "time": "2025-08-27T10:13",
+      "kind": "whea18"
+    }
+  ],
+  "expect": {
+    "rules_hit": [
+      "settings-cpu-fixed",
+      "whea-fatal-cpu"
+    ],
+    "features": {
+      "latest_days": 10
+    },
+    "report": {
+      "html_not_contains": [
+        "最後一次改動後仍有"
+      ]
+    }
+  }
+}

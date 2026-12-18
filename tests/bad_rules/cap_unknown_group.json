@@ -1,0 +1,36 @@
+{
+  "constants": {
+    "CAP": 20,
+    "WEAK": 10
+  },
+  "cap_groups": {
+    "crash-state": {
+      "cap": "$CAP",
+      "weak_max": "$WEAK",
+      "yield_to_scope": "settings"
+    }
+  },
+  "rules": [
+    {
+      "id": "unknown-group-rule",
+      "scope": "settings",
+      "cap_group": "no-such-group",
+      "when": [
+        {
+          "feature": "crash_cpu_boost",
+          "op": "gte",
+          "value": 100
+        }
+      ],
+      "effects": [
+        {
+          "cause": "cpu_instability",
+          "score": 5
+        }
+      ],
+      "evidence": {
+        "zh-TW": "上限群組格式錯誤的測試規則"
+      }
+    }
+  ]
+}

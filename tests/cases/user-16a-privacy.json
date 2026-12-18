@@ -1,0 +1,62 @@
+{
+  "name": "使用者補登：失敗的項目在去識別化報告中移除",
+  "crashes": [
+    {
+      "time": "2025-09-26T21:47",
+      "code": "0x50",
+      "dump": "092625-3111-01.dmp",
+      "params": [
+        "0x1",
+        "0x2",
+        "0x3",
+        "0x4"
+      ]
+    }
+  ],
+  "live": true,
+  "events": [
+    {
+      "time": "2025-09-26T21:47",
+      "code": "0x50",
+      "dump": "092625-3111-01.dmp",
+      "params": [
+        "0x1",
+        "0x2",
+        "0x3",
+        "0x4"
+      ]
+    }
+  ],
+  "user_crashes": [
+    {
+      "time": "2025-10-25",
+      "code": "0x124",
+      "source": "photo",
+      "reported_module": "SECRET-MODULE.sys"
+    }
+  ],
+  "expect": {
+    "features": {
+      "top_third_party": null
+    },
+    "report": {
+      "anonymize": true,
+      "text_contains": [
+        "使用者補登",
+        "0x124",
+        "2025-10-25"
+      ],
+      "text_not_contains": [
+        "SECRET-MODULE"
+      ],
+      "html_not_contains": [
+        "SECRET-MODULE"
+      ],
+      "html_contains": [
+        "使用者補登",
+        "0x124"
+      ]
+    }
+  },
+  "now": "2025-11-22T12:13"
+}

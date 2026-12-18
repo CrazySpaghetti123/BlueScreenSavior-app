@@ -1,0 +1,45 @@
+{
+  "name": "快照脈絡：觀察終點還在窗口內：0 天，不判斷 fixed",
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      {
+        "applied_at": "2025-08-01",
+        "ram": {
+          "freq": 3466
+        }
+      },
+      {
+        "applied_at": "2025-09-01",
+        "date_precision": "month",
+        "ram": {
+          "freq": 3200
+        }
+      }
+    ]
+  },
+  "crashes": [
+    {
+      "time": "2025-08-05T10:00",
+      "code": "0x50"
+    },
+    {
+      "time": "2025-08-20T10:00",
+      "code": "0x50"
+    }
+  ],
+  "now": "2025-09-25",
+  "expect": {
+    "rules_not_hit": [
+      "settings-ram-fixed"
+    ],
+    "features": {
+      "latest_days": 0
+    },
+    "report": {
+      "html_contains": [
+        "期間天數不確定（設定日期不確定），0 次當機"
+      ]
+    }
+  }
+}

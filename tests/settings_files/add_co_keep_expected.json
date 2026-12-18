@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "snapshots": [{
+      "applied_at": "2026-10-01",
+      "label": "base",
+      "ram": {
+        "freq": 3466,
+        "tcl": 18,
+        "profile": "manual"
+      },
+      "cpu": {
+        "pbo": true,
+        "vsoc": 1.10,
+        "pbo_limits": "motherboard",
+        "boost_override": 100,
+        "co_per_core": [-25, null, -15]
+      },
+      "gpu": {
+        "core_offset": 100,
+        "oc": true
+      }
+    }, {
+      "applied_at": "2026-11-01T10:00",
+      "label": "P1",
+      "ram": {
+        "freq": 3466,
+        "tcl": 18,
+        "profile": "manual"
+      },
+      "cpu": {
+        "pbo": true,
+        "vsoc": 1.05,
+        "pbo_limits": "motherboard",
+        "boost_override": 100,
+        "co_per_core": [-25, null, -15]
+      },
+      "gpu": {
+        "core_offset": 100,
+        "oc": true
+      }
+    }]
+}

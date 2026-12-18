@@ -1,0 +1,90 @@
+{
+  "name": "各自的最後一次改動：記憶體調保守後沒有當機，之後只改顯示卡，證據仍在",
+  "crashes": [
+    {
+      "time": "2025-08-27T10:13",
+      "code": "0x50",
+      "dump": "c0.dmp",
+      "params": [
+        "0x1",
+        "0x0",
+        "0x2",
+        "0x0"
+      ]
+    },
+    {
+      "time": "2025-09-01T10:13",
+      "code": "0x50",
+      "dump": "c1.dmp",
+      "params": [
+        "0x1",
+        "0x0",
+        "0x2",
+        "0x0"
+      ]
+    }
+  ],
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      {
+        "applied_at": "2025-08-23",
+        "ram": {
+          "freq": 3600
+        },
+        "cpu": {
+          "pbo": true,
+          "co_all_core": -10
+        },
+        "gpu": {
+          "oc": true,
+          "core_offset": 180
+        }
+      },
+      {
+        "applied_at": "2025-09-22",
+        "ram": {
+          "freq": 3200
+        },
+        "cpu": {
+          "pbo": true,
+          "co_all_core": -10
+        },
+        "gpu": {
+          "oc": true,
+          "core_offset": 180
+        }
+      },
+      {
+        "applied_at": "2025-10-03",
+        "ram": {
+          "freq": 3200
+        },
+        "cpu": {
+          "pbo": true,
+          "co_all_core": -10
+        },
+        "gpu": {
+          "oc": true,
+          "core_offset": 0
+        }
+      }
+    ]
+  },
+  "now": "2025-10-04",
+  "expect": {
+    "rules_hit": [
+      "settings-ram-fixed"
+    ],
+    "rules_not_hit": [
+      "settings-cpu-fixed",
+      "settings-cpu-still",
+      "settings-ram-still"
+    ],
+    "features": {
+      "ram_last_days": 12,
+      "ram_last_crash_count": 0,
+      "ram_last_prev_crash_count": 2
+    }
+  }
+}

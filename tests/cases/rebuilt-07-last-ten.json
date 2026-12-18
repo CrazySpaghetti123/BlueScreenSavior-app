@@ -1,0 +1,161 @@
+{
+  "name": "重建預覽：12 次當機只重建最近 10 次，摘要表仍列出全部",
+  "crashes": [
+    {
+      "time": "2025-09-22T10:13",
+      "code": "0x1A",
+      "params": [
+        "0xAB00",
+        "0x0",
+        "0x0",
+        "0x0"
+      ]
+    },
+    {
+      "time": "2025-09-23T10:13",
+      "code": "0x1A",
+      "params": [
+        "0xAB01",
+        "0x0",
+        "0x0",
+        "0x0"
+      ]
+    },
+    {
+      "time": "2025-09-24T10:13",
+      "code": "0x1A",
+      "params": [
+        "0xAB02",
+        "0x0",
+        "0x0",
+        "0x0"
+      ]
+    },
+    {
+      "time": "2025-09-25T10:13",
+      "code": "0x1A",
+      "params": [
+        "0xAB03",
+        "0x0",
+        "0x0",
+        "0x0"
+      ]
+    },
+    {
+      "time": "2025-09-26T10:13",
+      "code": "0x1A",
+      "params": [
+        "0xAB04",
+        "0x0",
+        "0x0",
+        "0x0"
+      ]
+    },
+    {
+      "time": "2025-09-27T10:13",
+      "code": "0x1A",
+      "params": [
+        "0xAB05",
+        "0x0",
+        "0x0",
+        "0x0"
+      ]
+    },
+    {
+      "time": "2025-09-28T10:13",
+      "code": "0x1A",
+      "params": [
+        "0xAB06",
+        "0x0",
+        "0x0",
+        "0x0"
+      ]
+    },
+    {
+      "time": "2025-09-29T10:13",
+      "code": "0x1A",
+      "params": [
+        "0xAB07",
+        "0x0",
+        "0x0",
+        "0x0"
+      ]
+    },
+    {
+      "time": "2025-09-30T10:13",
+      "code": "0x1A",
+      "params": [
+        "0xAB08",
+        "0x0",
+        "0x0",
+        "0x0"
+      ]
+    },
+    {
+      "time": "2025-10-01T10:13",
+      "code": "0x1A",
+      "params": [
+        "0xAB09",
+        "0x0",
+        "0x0",
+        "0x0"
+      ]
+    },
+    {
+      "time": "2025-10-02T10:13",
+      "code": "0x1A",
+      "params": [
+        "0xAB0A",
+        "0x0",
+        "0x0",
+        "0x0"
+      ]
+    },
+    {
+      "time": "2025-10-03T10:13",
+      "code": "0x1A",
+      "params": [
+        "0xAB0B",
+        "0x0",
+        "0x0",
+        "0x0"
+      ]
+    }
+  ],
+  "now": "2025-10-11",
+  "expect": {
+    "report": {
+      "html_contains": [
+        "只列出最近 10 次",
+        "<p class=\"jump\"><a href=\"#rebuilt\">查看藍屏重建預覽</a></p>",
+        "<h2 id=\"rebuilt\">藍屏重建預覽</h2>",
+        "<details class=\"rebuilt\" open><summary>2025-10-03 10:13",
+        "<details class=\"rebuilt\"><summary>2025-09-24 10:13",
+        "<details class=\"rebuilt\"><summary>2025-09-25 10:13",
+        "<details class=\"rebuilt\"><summary>2025-09-26 10:13",
+        "<details class=\"rebuilt\"><summary>2025-09-27 10:13",
+        "<details class=\"rebuilt\"><summary>2025-09-28 10:13",
+        "<details class=\"rebuilt\"><summary>2025-09-29 10:13",
+        "<details class=\"rebuilt\"><summary>2025-09-30 10:13",
+        "<details class=\"rebuilt\"><summary>2025-10-01 10:13",
+        "<details class=\"rebuilt\"><summary>2025-10-02 10:13",
+        "0x000000000000AB02",
+        "0x000000000000AB0B",
+        "<td class=\"nw\">2025-09-22 10:13</td>",
+        "<td class=\"nw\">2025-09-23 10:13</td>"
+      ],
+      "html_not_contains": [
+        "0x000000000000AB00",
+        "0x000000000000AB01",
+        "證實",
+        "佐證"
+      ],
+      "text_not_contains": [
+        "藍屏重建預覽",
+        "*** STOP",
+        "查看藍屏重建預覽",
+        "重建的示意畫面"
+      ]
+    }
+  }
+}

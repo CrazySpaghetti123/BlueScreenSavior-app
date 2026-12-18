@@ -1,0 +1,17 @@
+{
+  "name": "構造事實：0x50 位址與 ntoskrnl 差 bit 40",
+  "facts": {
+    "code": "0x50",
+    "params": ["0xfffff90000123456", "0x10", "0xfffff90000123456", "0x2"],
+    "drivers": [
+      { "name": "ntoskrnl.exe", "base": "0xfffff80000000000", "size": "0x1450000" },
+      { "name": "hal.dll",      "base": "0xfffff80001800000", "size": "0x6000" },
+      { "name": "nvlddmkm.sys", "base": "0xfffff80010000000", "size": "0x5000000" }
+    ]
+  },
+  "expect": {
+    "top_cause": "memory_instability",
+    "rules_hit": ["bitflip-addr"],
+    "features": { "bitflip": true, "bitflip_bit": 40, "bitflip_module": "ntoskrnl.exe" }
+  }
+}

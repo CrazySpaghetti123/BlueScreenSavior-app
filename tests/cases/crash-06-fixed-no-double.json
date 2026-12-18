@@ -1,0 +1,66 @@
+{
+  "name": "當機期間設定：settings-cpu-fixed 已給 CPU +40（Boost +100、CO -15 期間當機後調回）→ 群組實際貢獻 0；Q3 附註 PBO Limits motherboard",
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      {
+        "applied_at": "2025-09-22",
+        "cpu": {
+          "pbo": true,
+          "pbo_limits": "motherboard",
+          "boost_override": 100,
+          "co_all_core": -15
+        }
+      },
+      {
+        "applied_at": "2025-10-15",
+        "cpu": {
+          "pbo": false,
+          "pbo_limits": "auto",
+          "boost_override": 0,
+          "co_all_core": 0
+        }
+      }
+    ]
+  },
+  "crashes": [
+    {
+      "time": "2025-09-26T10:13",
+      "code": "0x50"
+    },
+    {
+      "time": "2025-09-29T10:13",
+      "code": "0x50"
+    },
+    {
+      "time": "2025-10-03T10:13",
+      "code": "0x50"
+    }
+  ],
+  "now": "2025-11-21",
+  "expect": {
+    "scores": {
+      "cpu_instability": 40,
+      "memory_instability": -30
+    },
+    "rules_hit": [
+      "settings-cpu-fixed",
+      "crash-state-cpu-boost",
+      "crash-state-cpu-co-mild"
+    ],
+    "effective": {
+      "crash-state-cpu-boost": 0,
+      "crash-state-cpu-co-mild": 0
+    },
+    "features": {
+      "crash_cpu_boost_at": "#1，2025-09-22 起，3 次當機；同期 PBO Limits：motherboard",
+      "crash_cpu_co": -15
+    },
+    "report": {
+      "text_not_contains": [
+        "Boost Override 為 +100 MHz",
+        "Curve Optimizer 全核為 -15"
+      ]
+    }
+  }
+}

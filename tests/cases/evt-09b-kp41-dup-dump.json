@@ -1,0 +1,43 @@
+{
+  "name": "硬體事件：41 附帶代碼和 20 小時前代碼相同的 dump 重複；48 小時外則是另一次當機",
+  "live": true,
+  "coverage_from": "2024-12-23",
+  "crashes": [
+    {
+      "time": "2025-09-25T14:13",
+      "code": "0x0A",
+      "dump": "a.dmp"
+    }
+  ],
+  "system_events": [
+    {
+      "time": "2025-09-26T10:13",
+      "kind": "kp41",
+      "code": 10,
+      "params": [
+        "0x0",
+        "0xF",
+        "0x0",
+        "0xfffff80100001234"
+      ]
+    },
+    {
+      "time": "2025-09-30T10:13",
+      "kind": "kp41",
+      "code": 10,
+      "params": [
+        "0x0",
+        "0xF",
+        "0x0",
+        "0xfffff80100001234"
+      ]
+    }
+  ],
+  "now": "2025-10-02",
+  "expect": {
+    "features": {
+      "crash_count": 2,
+      "event_only_count": 1
+    }
+  }
+}

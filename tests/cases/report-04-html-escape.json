@@ -1,0 +1,38 @@
+{
+  "name": "報告跳脫：標籤與備註含 <script>、& 與引號時，HTML 一律跳脫、結構仍完整",
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      {
+        "applied_at": "2025-09-22",
+        "label": "<script>alert(1)</script> & <b>XMP</b>",
+        "ram": {
+          "freq": 3200
+        },
+        "note": "a<b & \"q\" 'x'"
+      }
+    ]
+  },
+  "crashes": [
+    {
+      "time": "2025-09-23T10:13",
+      "code": "0x50"
+    }
+  ],
+  "now": "2025-09-26",
+  "expect": {
+    "report": {
+      "html_contains": [
+        "&lt;script&gt;alert(1)&lt;/script&gt; &amp; &lt;b&gt;XMP&lt;/b&gt;",
+        "a&lt;b &amp;"
+      ],
+      "html_not_contains": [
+        "<script>",
+        "<b>XMP"
+      ],
+      "text_not_contains": [
+        "<script>"
+      ]
+    }
+  }
+}

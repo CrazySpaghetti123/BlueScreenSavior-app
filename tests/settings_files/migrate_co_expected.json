@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "snapshots": [{
+      "applied_at": "2026-09-01",
+      "label": "ok",
+      "cpu": {
+        "pbo": true,
+        "co_per_core": [-25, -20, null, -15]
+      },
+      "extra": {
+        "co_per_core": "-25,-20,?,-15"
+      },
+      "note": "KEEP-1"
+    }, {
+      "applied_at": "2026-09-02",
+      "label": "conflict-all",
+      "cpu": {
+        "co_all_core": 0
+      },
+      "extra": {
+        "co_per_core": "-25,-20,-20,-15,-25,-20"
+      }
+    }, {
+      "applied_at": "2026-09-03",
+      "label": "unparsed",
+      "extra": {
+        "co_per_core": "-20-25"
+      }
+    }, {
+      "applied_at": "2026-09-04",
+      "label": "conflict-core",
+      "cpu": {
+        "co_per_core": [-10, -10]
+      },
+      "extra": {
+        "CO_Per_Core": "-25,-20"
+      }
+    }, {
+      "applied_at": "2026-09-05",
+      "label": "single",
+      "extra": {
+        "co_per_core": "-20"
+      }
+    }, {
+      "applied_at": "2026-09-06",
+      "label": "too-low",
+      "extra": {
+        "co_per_core": "-20,-60"
+      }
+    }, {
+      "applied_at": "2026-09-07",
+      "label": "array",
+      "cpu": {
+        "co_per_core": [-5, null]
+      },
+      "extra": {
+        "co_per_core": [-5, null]
+      }
+    }]
+}

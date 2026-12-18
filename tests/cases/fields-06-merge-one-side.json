@@ -1,0 +1,54 @@
+{
+  "name": "新欄位：只在後一筆補上 pbo_limits／boost_override（前一筆不知道）不算改動，#1–#2 仍合併；#3 調回後前一組合計 2 次",
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      {
+        "applied_at": "2025-08-23",
+        "cpu": {
+          "pbo": true,
+          "co_all_core": -15
+        }
+      },
+      {
+        "applied_at": "2025-09-22",
+        "cpu": {
+          "pbo": true,
+          "co_all_core": -15,
+          "pbo_limits": "motherboard",
+          "boost_override": 100
+        }
+      },
+      {
+        "applied_at": "2025-10-01",
+        "cpu": {
+          "pbo": false,
+          "co_all_core": 0,
+          "pbo_limits": "auto",
+          "boost_override": 0
+        }
+      }
+    ]
+  },
+  "crashes": [
+    {
+      "time": "2025-09-01T10:13",
+      "code": "0x50"
+    },
+    {
+      "time": "2025-09-26T10:13",
+      "code": "0x0A"
+    }
+  ],
+  "now": "2025-11-21",
+  "expect": {
+    "rules_hit": [
+      "settings-cpu-fixed"
+    ],
+    "features": {
+      "prev_crash_count": 2,
+      "latest_cpu_direction": "conservative",
+      "latest_diff": "pbo on→off、co_all_core -15→0、pbo_limits motherboard→auto、boost_override 100→0"
+    }
+  }
+}

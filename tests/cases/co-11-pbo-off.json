@@ -1,0 +1,38 @@
+{
+  "name": "每核心 CO 很負但 PBO 明確關閉 → 不算訊號",
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      {
+        "applied_at": "2025-09-22",
+        "cpu": {
+          "pbo": false,
+          "co_per_core": [
+            -30,
+            -30
+          ]
+        }
+      }
+    ]
+  },
+  "crashes": [
+    {
+      "time": "2025-09-26T10:13",
+      "code": "0x50"
+    },
+    {
+      "time": "2025-09-29T10:13",
+      "code": "0x50"
+    }
+  ],
+  "now": "2025-10-06",
+  "expect": {
+    "rules_not_hit": [
+      "crash-state-cpu-co-core-mild",
+      "crash-state-cpu-co-core-strong"
+    ],
+    "features": {
+      "crash_cpu_co_core_min": null
+    }
+  }
+}

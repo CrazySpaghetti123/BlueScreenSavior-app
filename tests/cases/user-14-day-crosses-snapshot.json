@@ -1,0 +1,70 @@
+{
+  "name": "使用者補登：只寫日期而當天換過設定：不歸給任何期間",
+  "crashes": [
+    {
+      "time": "2025-10-11T21:47",
+      "code": "0x50",
+      "dump": "101125-3111-01.dmp",
+      "params": [
+        "0x1",
+        "0x2",
+        "0x3",
+        "0x4"
+      ]
+    }
+  ],
+  "live": true,
+  "events": [
+    {
+      "time": "2025-10-11T21:47",
+      "code": "0x50",
+      "dump": "101125-3111-01.dmp",
+      "params": [
+        "0x1",
+        "0x2",
+        "0x3",
+        "0x4"
+      ]
+    }
+  ],
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      {
+        "applied_at": "2025-08-23",
+        "ram": {
+          "freq": 3200,
+          "tcl": 18
+        }
+      },
+      {
+        "applied_at": "2025-09-26T18:13",
+        "ram": {
+          "freq": 3466,
+          "tcl": 18
+        }
+      }
+    ]
+  },
+  "user_crashes": [
+    {
+      "time": "2025-09-26",
+      "code": "0x124",
+      "source": "photo"
+    }
+  ],
+  "expect": {
+    "features": {
+      "crash_count": 2,
+      "uncounted_crash_count": 1,
+      "latest_crash_count": 1,
+      "prev_crash_count": 0
+    },
+    "report": {
+      "html_contains": [
+        "未計入設定期間：當天剛好有設定 #2"
+      ]
+    }
+  },
+  "now": "2025-11-22T12:13"
+}

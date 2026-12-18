@@ -1,0 +1,19 @@
+{
+  "name": "設定：只超頻顯示卡後開始當機",
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      { "applied_at": "2025-09-22", "ram": { "freq": 3200 }, "gpu": { "core_offset": 0, "mem_offset": 0, "power_limit": 100 } },
+      { "applied_at": "2025-09-29", "ram": { "freq": 3200 }, "gpu": { "core_offset": 150, "mem_offset": 500, "power_limit": 110 } }
+    ]
+  },
+  "crashes": [ { "time": "2025-09-30T22:13", "code": "0x0A" }, { "time": "2025-10-02T23:13", "code": "0x0A" } ],
+  "now": "2025-10-03",
+  "expect": {
+    "top_cause": "gpu_instability",
+    "min_level": "medium",
+    "rules_hit": ["settings-gpu-onset"],
+    "rules_not_hit": ["settings-ram-onset", "settings-multi-onset"],
+    "features": { "onset_gpu_changed": true, "onset_gpu_direction": "aggressive", "onset_change_count": 1, "onset_quiet_days": 7 }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "構造事實：0x0A 位址本來就在 ntoskrnl 內，不算位元翻轉",
+  "facts": {
+    "code": "0x0A",
+    "params": ["0x0", "0xf", "0x0", "0xfffff80000234567"],
+    "drivers": [
+      { "name": "ntoskrnl.exe", "base": "0xfffff80000000000", "size": "0x1450000" },
+      { "name": "hal.dll",      "base": "0xfffff80001800000", "size": "0x6000" },
+      { "name": "nvlddmkm.sys", "base": "0xfffff80010000000", "size": "0x5000000" }
+    ]
+  },
+  "expect": {
+    "rules_hit": ["irql-in-os"],
+    "rules_not_hit": ["bitflip-addr"],
+    "features": { "bitflip": false, "fault_module": "ntoskrnl.exe", "fault_module_is_os": true }
+  }
+}

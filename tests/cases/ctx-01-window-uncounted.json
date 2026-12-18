@@ -1,0 +1,55 @@
+{
+  "name": "快照脈絡：month 同月當機未計入，窗口外照常",
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      {
+        "applied_at": "2025-09-01",
+        "date_precision": "month",
+        "cpu": {
+          "pbo": true,
+          "boost_override": 100
+        }
+      }
+    ]
+  },
+  "crashes": [
+    {
+      "time": "2025-09-20T10:00",
+      "code": "0x50"
+    },
+    {
+      "time": "2025-10-05T10:00",
+      "code": "0x50"
+    }
+  ],
+  "now": "2025-10-11",
+  "expect": {
+    "rules_hit": [
+      "crash-state-cpu-boost"
+    ],
+    "features": {
+      "uncounted_crash_count": 1,
+      "unmatched_crash_count": 0,
+      "crash_count": 2,
+      "latest_crash_count": 1,
+      "crash_cpu_boost": 100,
+      "crash_cpu_boost_at": "#1，2025-09（確切日期不確定）起，1 次當機"
+    },
+    "report": {
+      "html_contains": [
+        "期間至少 10 天（到現在），1 次當機，另有 1 次未計入",
+        "（未計入設定期間：#1 的日期只記到 2025-09）",
+        "※ 1 次當機未計入任何設定期間",
+        "2025-09（確切日期不確定）"
+      ],
+      "html_not_contains": [
+        "2025-09-01",
+        "只記到日期"
+      ],
+      "text_not_contains": [
+        "2025-09-01"
+      ]
+    }
+  }
+}

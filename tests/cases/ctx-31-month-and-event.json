@@ -1,0 +1,41 @@
+{
+  "name": "快照脈絡：只記到月份＋BIOS 更新重置：兩種文字一起出現",
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      {
+        "applied_at": "2025-08-01",
+        "cpu": {
+          "pbo": true,
+          "co_all_core": -20
+        }
+      },
+      {
+        "applied_at": "2025-09-01",
+        "date_precision": "month",
+        "event": "bios_update_reset",
+        "cpu": {
+          "pbo": false,
+          "co_all_core": 0
+        }
+      }
+    ]
+  },
+  "crashes": [
+    {
+      "time": "2025-08-05T10:00",
+      "code": "0x50"
+    }
+  ],
+  "now": "2025-10-15",
+  "expect": {
+    "rules_hit": [
+      "settings-cpu-fixed"
+    ],
+    "report": {
+      "html_contains": [
+        "2025-09（確切日期不確定，天數從該月結束後起算） BIOS 更新重置後，記錄到的 CPU 設定變保守"
+      ]
+    }
+  }
+}

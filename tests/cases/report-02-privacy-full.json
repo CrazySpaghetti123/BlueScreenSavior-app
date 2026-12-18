@@ -1,0 +1,71 @@
+{
+  "name": "報告隱私：完整 HTML 保留標籤、備註、附加欄位與 BIOS 版本；貼文版一律不含",
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      {
+        "applied_at": "2025-09-22",
+        "label": "SECRET-LABEL-1",
+        "ram": {
+          "freq": 3200,
+          "tcl": 16
+        },
+        "note": "SECRET-NOTE-1"
+      },
+      {
+        "applied_at": "2025-10-06T21:43",
+        "label": "SECRET-LABEL-2",
+        "ram": {
+          "freq": 3600,
+          "tcl": 18
+        },
+        "bios_version": "FId-SECRET",
+        "extra": {
+          "ram_kit": "F4-3600C18D"
+        },
+        "note": "SECRET-NOTE-2"
+      }
+    ]
+  },
+  "crashes": [
+    {
+      "time": "2025-10-07T10:13",
+      "code": "0x50"
+    },
+    {
+      "time": "2025-10-08T10:13",
+      "code": "0x1A"
+    },
+    {
+      "time": "2025-10-09T10:13",
+      "code": "0x0A"
+    }
+  ],
+  "now": "2025-10-11",
+  "expect": {
+    "report": {
+      "anonymize": false,
+      "html_contains": [
+        "SECRET-LABEL",
+        "SECRET-NOTE",
+        "F4-3600C18D",
+        "FId-SECRET",
+        "ram_kit"
+      ],
+      "html_not_contains": [
+        "已去識別化"
+      ],
+      "text_not_contains": [
+        "SECRET-LABEL",
+        "SECRET-NOTE",
+        "F4-3600C18D",
+        "FId-SECRET",
+        "ram_kit"
+      ],
+      "text_contains": [
+        "已去識別化",
+        "設定 #2"
+      ]
+    }
+  }
+}

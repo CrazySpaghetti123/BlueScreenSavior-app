@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>補登藍屏</title>
+<style>/*@CSS@*/</style>
+</head>
+<body>
+<header id="top">
+  <h1>補登藍屏</h1>
+  <div id="path"></div>
+  <div id="msgs"></div>
+</header>
+<main>
+  <p>如果某次藍屏在報告裡找不到，可以在這裡把看到或拍下的內容補進去，補登的當機會一起計分。
+     已經有 dump、Windows 事件紀錄或錯誤報告的當機<b>不需要補登</b>；不小心重複時，程式會標示出來，不會多算。</p>
+  <section class="snap" id="form">
+    <h2>補登一次藍屏</h2>
+    <div class="grid">
+      <label for="f-code">停止代碼（必填）</label>
+      <input type="text" id="f-code" list="codes" autocomplete="off" placeholder="輸入名稱或 0x 代碼">
+      <span class="hint">畫面上的「停止代碼」，例如 WHEA_UNCORRECTABLE_ERROR 或 0x124。輸入幾個字就會列出選項</span>
+      <label for="f-date">當機日期（必填）</label>
+      <input type="date" id="f-date">
+      <span class="hint">不知道日期的當機無法補登</span>
+      <label for="f-time">大約時刻（選填）</label>
+      <input type="time" id="f-time">
+      <span class="hint">知道的話請填，能更準確判斷是否重複，以及當時用的是哪一組設定</span>
+      <span>來源（必填）</span>
+      <span><label><input type="radio" name="src" value="photo" id="f-photo"> 看照片</label>　<label><input type="radio" name="src" value="memory" id="f-memory"> 憑記憶</label></span>
+      <span class="hint">只是標示，程式不會開啟或儲存照片</span>
+      <label for="f-module">失敗的項目（選填）</label>
+      <input type="text" id="f-module" autocomplete="off" placeholder="例如 ntoskrnl.exe">
+      <span class="hint">畫面上有寫才填。只顯示在報告中，不計分</span>
+    </div>
+    <p><button type="button" id="btn-next" class="primary">下一步：確認內容</button> <span id="state"></span></p>
+    <div id="confirm"></div>
+  </section>
+  <h2>已補登的藍屏</h2>
+  <div id="list"></div>
+</main>
+<datalist id="codes"></datalist>
+<script>/*@JS@*/</script>
+</body>
+</html>

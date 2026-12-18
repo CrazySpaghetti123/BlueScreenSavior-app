@@ -1,0 +1,39 @@
+{
+  "name": "當機期間設定：ram.profile 為 xmp → 記憶體 +5（手動頻率本身不加分）",
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      {
+        "applied_at": "2025-09-22",
+        "ram": {
+          "profile": "xmp",
+          "freq": 3600
+        }
+      }
+    ]
+  },
+  "crashes": [
+    {
+      "time": "2025-09-26T10:13",
+      "code": "0x50"
+    }
+  ],
+  "now": "2025-10-06",
+  "expect": {
+    "scores": {
+      "memory_instability": 5,
+      "cpu_instability": 0,
+      "gpu_instability": 0
+    },
+    "rules_hit": [
+      "crash-state-ram-profile"
+    ],
+    "effective": {
+      "crash-state-ram-profile": 5
+    },
+    "features": {
+      "crash_ram_profile": "xmp",
+      "crash_ram_profile_at": "#1，2025-09-22 起，1 次當機"
+    }
+  }
+}

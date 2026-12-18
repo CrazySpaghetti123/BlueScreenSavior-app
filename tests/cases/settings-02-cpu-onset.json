@@ -1,0 +1,20 @@
+{
+  "name": "設定：只開 PBO＋CO 後開始 0x101",
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      { "applied_at": "2025-09-22", "ram": { "freq": 3200 }, "cpu": { "pbo": false, "co_all_core": 0 } },
+      { "applied_at": "2025-10-01", "ram": { "freq": 3200 }, "cpu": { "pbo": true, "co_all_core": -20 } }
+    ]
+  },
+  "crashes": [ { "time": "2025-10-03T20:13", "code": "0x101" } ],
+  "now": "2025-10-04",
+  "expect": {
+    "top_cause": "cpu_instability",
+    "min_level": "high",
+    "rules_hit": ["settings-cpu-onset", "clock-watchdog-101"],
+    "scores": { "cpu_instability": 80, "memory_instability": -20 },
+    "rules_not_hit": ["settings-ram-onset", "settings-multi-onset"],
+    "features": { "onset_quiet_days": 9, "onset_cpu_changed": true, "onset_ram_changed": false, "onset_cpu_direction": "aggressive" }
+  }
+}

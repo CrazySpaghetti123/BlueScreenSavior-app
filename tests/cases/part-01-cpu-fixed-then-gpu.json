@@ -1,0 +1,102 @@
+{
+  "name": "各自的最後一次改動：CPU 調保守後 54 天沒有當機，之後只改顯示卡，證據仍在",
+  "crashes": [
+    {
+      "time": "2025-08-27T10:13",
+      "code": "0x50",
+      "dump": "c0.dmp",
+      "params": [
+        "0x1",
+        "0x0",
+        "0x2",
+        "0x0"
+      ]
+    },
+    {
+      "time": "2025-09-01T10:13",
+      "code": "0x50",
+      "dump": "c1.dmp",
+      "params": [
+        "0x1",
+        "0x0",
+        "0x2",
+        "0x0"
+      ]
+    }
+  ],
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      {
+        "applied_at": "2025-08-23",
+        "ram": {
+          "freq": 3466
+        },
+        "cpu": {
+          "pbo": true,
+          "co_all_core": -30
+        },
+        "gpu": {
+          "oc": true,
+          "core_offset": 180
+        }
+      },
+      {
+        "applied_at": "2025-10-15",
+        "ram": {
+          "freq": 3466
+        },
+        "cpu": {
+          "pbo": true,
+          "co_all_core": 0
+        },
+        "gpu": {
+          "oc": true,
+          "core_offset": 180
+        }
+      },
+      {
+        "applied_at": "2025-12-06",
+        "ram": {
+          "freq": 3466
+        },
+        "cpu": {
+          "pbo": true,
+          "co_all_core": 0
+        },
+        "gpu": {
+          "oc": true,
+          "core_offset": 120
+        }
+      }
+    ]
+  },
+  "now": "2025-12-08",
+  "expect": {
+    "rules_hit": [
+      "settings-cpu-fixed"
+    ],
+    "rules_not_hit": [
+      "settings-ram-fixed",
+      "settings-cpu-still",
+      "settings-ram-still"
+    ],
+    "features": {
+      "cpu_last_days": 54,
+      "cpu_last_crash_count": 0,
+      "cpu_last_prev_crash_count": 2,
+      "cpu_last_change_count": 1,
+      "cpu_last_date": "2025-10-15",
+      "cpu_last_diff": "co_all_core -30→0",
+      "cpu_last_direction": "conservative",
+      "latest_gpu_changed": true,
+      "latest_days": 2,
+      "prev_crash_count": 0
+    },
+    "report": {
+      "html_contains": [
+        "2025-10-15 只把 CPU 調保守（co_all_core -30→0）之後，54 天都沒有再當機（之前那組設定當機 2 次）"
+      ]
+    }
+  }
+}

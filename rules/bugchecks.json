@@ -1,0 +1,131 @@
+{
+  "_note": "各 bug check code 的名稱、白話說明與參數用途。role：fault_ip＝出錯指令位址、ref_addr＝被存取的記憶體位址、irql＝當時的 IRQL、subtype＝錯誤子類型、raw＝其他。",
+  "bugchecks": [
+    {
+      "code": "0x0A",
+      "name": "IRQL_NOT_LESS_OR_EQUAL",
+      "desc": {
+        "zh-TW": "系統核心在不允許等待的狀態下，存取了無效或尚未載入的記憶體。常見原因是驅動程式錯誤，或記憶體／CPU 不穩定導致資料損壞。",
+        "en": "Kernel code accessed invalid or paged-out memory at a raised IRQL. Usually a driver bug, or corrupted data from unstable memory/CPU."
+      },
+      "params": [
+        { "role": "ref_addr", "label": "被存取的位址" },
+        { "role": "irql",     "label": "當時的 IRQL" },
+        { "role": "subtype",  "label": "存取類型" },
+        { "role": "fault_ip", "label": "出錯指令位址" }
+      ]
+    },
+    {
+      "code": "0x1A",
+      "name": "MEMORY_MANAGEMENT",
+      "desc": {
+        "zh-TW": "Windows 的記憶體管理發現內部資料結構損壞。超頻族最常見的原因是記憶體不穩定。",
+        "en": "The memory manager found corrupted internal structures. For overclockers this is most often unstable RAM."
+      },
+      "params": [
+        { "role": "subtype", "label": "錯誤子類型" },
+        { "role": "raw",     "label": "參數 2" },
+        { "role": "raw",     "label": "參數 3" },
+        { "role": "raw",     "label": "參數 4" }
+      ]
+    },
+    {
+      "code": "0x1E",
+      "name": "KMODE_EXCEPTION_NOT_HANDLED",
+      "desc": {
+        "zh-TW": "核心模式的程式碼發生了沒有被處理的例外（例如存取違規或非法指令）。",
+        "en": "Kernel-mode code raised an exception that was not handled (e.g. access violation or illegal instruction)."
+      },
+      "params": [
+        { "role": "subtype",  "label": "例外代碼" },
+        { "role": "fault_ip", "label": "出錯指令位址" },
+        { "role": "raw",      "label": "例外參數 0" },
+        { "role": "raw",      "label": "例外參數 1" }
+      ]
+    },
+    {
+      "code": "0x3B",
+      "name": "SYSTEM_SERVICE_EXCEPTION",
+      "desc": {
+        "zh-TW": "系統服務呼叫（程式向核心請求服務）的過程中發生例外。常見於驅動程式錯誤，也可能是硬體不穩定。",
+        "en": "An exception occurred while executing a system service call. Often a driver bug, sometimes unstable hardware."
+      },
+      "params": [
+        { "role": "subtype",  "label": "例外代碼" },
+        { "role": "fault_ip", "label": "出錯指令位址" },
+        { "role": "raw",      "label": "CONTEXT 位址" },
+        { "role": "raw",      "label": "參數 4" }
+      ]
+    },
+    {
+      "code": "0x50",
+      "name": "PAGE_FAULT_IN_NONPAGED_AREA",
+      "desc": {
+        "zh-TW": "系統存取了一個根本不存在的記憶體位址。可能是驅動程式錯誤、記憶體壞軌，或記憶體／CPU 不穩定讓位址本身被改壞。",
+        "en": "The system referenced a memory address that does not exist. Possible causes: a driver bug, bad RAM, or unstable RAM/CPU corrupting the address itself."
+      },
+      "params": [
+        { "role": "ref_addr", "label": "被存取的位址" },
+        { "role": "subtype",  "label": "存取類型（0 讀、2 寫、0x10 執行）" },
+        { "role": "fault_ip", "label": "出錯指令位址" },
+        { "role": "raw",      "label": "參數 4" }
+      ]
+    },
+    {
+      "code": "0x7E",
+      "name": "SYSTEM_THREAD_EXCEPTION_NOT_HANDLED",
+      "desc": {
+        "zh-TW": "系統執行緒發生了沒有被處理的例外。出錯位址所在的模組通常就是嫌疑最大的驅動程式。",
+        "en": "A system thread raised an unhandled exception. The module containing the faulting address is the prime suspect."
+      },
+      "params": [
+        { "role": "subtype",  "label": "例外代碼" },
+        { "role": "fault_ip", "label": "出錯指令位址" },
+        { "role": "raw",      "label": "例外紀錄位址" },
+        { "role": "raw",      "label": "CONTEXT 位址" }
+      ]
+    },
+    {
+      "code": "0x101",
+      "name": "CLOCK_WATCHDOG_TIMEOUT",
+      "desc": {
+        "zh-TW": "某個 CPU 核心在時限內沒有回應。超頻族最常見的原因是 CPU 電壓不足，例如 Curve Optimizer 調太低或降壓過頭。",
+        "en": "A CPU core stopped responding within the allotted time. For overclockers this usually means insufficient CPU voltage (e.g. Curve Optimizer set too aggressively)."
+      },
+      "params": [
+        { "role": "raw", "label": "逾時間隔" },
+        { "role": "raw", "label": "參數 2" },
+        { "role": "raw", "label": "PRCB 位址" },
+        { "role": "raw", "label": "無回應的處理器編號" }
+      ]
+    },
+    {
+      "code": "0x124",
+      "name": "WHEA_UNCORRECTABLE_ERROR",
+      "desc": {
+        "zh-TW": "硬體自己回報了無法修正的錯誤（Windows 硬體錯誤架構 WHEA）。這幾乎一定是硬體問題，超頻族最常見的是 CPU 或記憶體控制器不穩定。",
+        "en": "The hardware itself reported an uncorrectable error via WHEA. Almost always a hardware issue; for overclockers usually CPU or memory controller instability."
+      },
+      "params": [
+        { "role": "subtype", "label": "錯誤來源類型" },
+        { "role": "raw",     "label": "WHEA 錯誤紀錄位址" },
+        { "role": "raw",     "label": "參數 3" },
+        { "role": "raw",     "label": "參數 4" }
+      ]
+    },
+    {
+      "code": "0xD1",
+      "name": "DRIVER_IRQL_NOT_LESS_OR_EQUAL",
+      "desc": {
+        "zh-TW": "驅動程式在不允許等待的狀態下，存取了無效的記憶體。大多數情況是出錯位址所在的驅動程式本身有問題。",
+        "en": "A driver accessed invalid memory at a raised IRQL. Most often the driver containing the faulting address is at fault."
+      },
+      "params": [
+        { "role": "ref_addr", "label": "被存取的位址" },
+        { "role": "irql",     "label": "當時的 IRQL" },
+        { "role": "subtype",  "label": "存取類型" },
+        { "role": "fault_ip", "label": "出錯指令位址" }
+      ]
+    }
+  ]
+}

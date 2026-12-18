@@ -1,0 +1,46 @@
+{
+  "name": "當機期間設定：PBO 明確關閉時 CO -30 與 Boost +100 都不計",
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      {
+        "applied_at": "2025-09-22",
+        "cpu": {
+          "pbo": false,
+          "boost_override": 100,
+          "co_all_core": -30
+        }
+      }
+    ]
+  },
+  "crashes": [
+    {
+      "time": "2025-09-26T10:13",
+      "code": "0x50"
+    },
+    {
+      "time": "2025-09-29T10:13",
+      "code": "0x50"
+    }
+  ],
+  "now": "2025-10-06",
+  "expect": {
+    "scores": {
+      "cpu_instability": 0
+    },
+    "rules_not_hit": [
+      "crash-state-cpu-boost",
+      "crash-state-cpu-co-mild",
+      "crash-state-cpu-co-strong",
+      "crash-state-ram-profile",
+      "crash-state-gpu-oc",
+      "crash-state-gpu-undervolt"
+    ],
+    "features": {
+      "crash_cpu_boost": null,
+      "crash_cpu_co": null,
+      "crash_cpu_boost_at": null,
+      "crash_cpu_co_at": null
+    }
+  }
+}

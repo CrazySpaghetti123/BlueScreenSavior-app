@@ -1,0 +1,19 @@
+{
+  "name": "構造事實：0xD1 出錯位置在第三方驅動（含反證）",
+  "facts": {
+    "code": "0xD1",
+    "params": ["0x0", "0x2", "0x0", "0xfffff80010001234"],
+    "drivers": [
+      { "name": "ntoskrnl.exe", "base": "0xfffff80000000000", "size": "0x1450000" },
+      { "name": "hal.dll",      "base": "0xfffff80001800000", "size": "0x6000" },
+      { "name": "nvlddmkm.sys", "base": "0xfffff80010000000", "size": "0x5000000" }
+    ]
+  },
+  "expect": {
+    "top_cause": "driver",
+    "min_level": "medium",
+    "rules_hit": ["third-party-fault"],
+    "rules_not_hit": ["irql-in-os", "bitflip-addr"],
+    "features": { "fault_module": "nvlddmkm.sys", "fault_module_is_third_party": true }
+  }
+}

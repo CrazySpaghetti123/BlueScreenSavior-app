@@ -1,0 +1,26 @@
+# 真實 dump 含個人電腦的硬體與驅動程式資訊，不可公開
+# 測試會用到 samples\sample.dmp；沒有 dump 時相關檢查會自動略過
+samples/
+*.dmp
+*.exe
+*.o
+
+# 個人的超頻設定紀錄（含硬體資訊），不可公開；範本請見 settings.example.json
+settings.json
+settings.json.tmp
+# settings migrate 寫入前的備份（內容同 settings.json，同樣不可公開）
+settings.json.bak-*
+
+# 使用者補登的藍屏與其備份，屬於個人紀錄，不可公開
+crashes.json
+crashes.json.tmp
+crashes.json.bak-*
+
+# 產生的診斷報告可能含個人設定與備註，不可公開
+reports/
+
+# build.bat 從 third_party/webview2/x64 複製到 exe 旁的 loader（原檔已在版本控制）
+/WebView2Loader.dll
+
+# package.bat 產生的散布 zip
+/dist/

@@ -1,0 +1,42 @@
+{
+  "name": "快照脈絡：fixed 從次月 1 日起算：10-07 只有 6 天，不命中",
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      {
+        "applied_at": "2025-08-01",
+        "ram": {
+          "freq": 3466
+        }
+      },
+      {
+        "applied_at": "2025-09-01",
+        "date_precision": "month",
+        "ram": {
+          "freq": 3200
+        }
+      }
+    ]
+  },
+  "crashes": [
+    {
+      "time": "2025-08-05T10:00",
+      "code": "0x50"
+    },
+    {
+      "time": "2025-08-20T10:00",
+      "code": "0x50"
+    }
+  ],
+  "now": "2025-10-07",
+  "expect": {
+    "rules_not_hit": [
+      "settings-ram-fixed"
+    ],
+    "features": {
+      "latest_days": 6,
+      "latest_crash_count": 0,
+      "prev_crash_count": 2
+    }
+  }
+}

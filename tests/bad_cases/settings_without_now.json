@@ -1,0 +1,6 @@
+{
+  "name": "錯誤處理測試：有 settings 卻沒給 now，必須 FAIL",
+  "settings": { "version": 1, "snapshots": [ { "applied_at": "2026-10-01", "ram": { "freq": 3200 } } ] },
+  "crashes": [ { "time": "2026-10-02T10:00", "code": "0x50" } ],
+  "expect": {}
+}

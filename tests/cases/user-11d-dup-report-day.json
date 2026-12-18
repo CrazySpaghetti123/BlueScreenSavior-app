@@ -1,0 +1,48 @@
+{
+  "name": "使用者補登：和只知道日期的錯誤報告重複：不計入",
+  "live": true,
+  "events": [
+    {
+      "time": "2025-09-07T10:52",
+      "code": "0x50",
+      "dump": "090725-3111-01.dmp",
+      "params": [
+        "0x1",
+        "0x2",
+        "0x3",
+        "0x4"
+      ]
+    }
+  ],
+  "coverage_from": "2025-07-11",
+  "system_events": [
+    {
+      "time": "2025-11-22T00:13",
+      "kind": "wer_bluescreen",
+      "code": "0x1E",
+      "dump": "061925-10607-01.dmp",
+      "params": [
+        "0x1",
+        "0x0",
+        "0x8",
+        "0x0"
+      ]
+    }
+  ],
+  "user_crashes": [
+    {
+      "time": "2025-06-19T09:13",
+      "code": "0x1E",
+      "source": "photo"
+    }
+  ],
+  "expect": {
+    "features": {
+      "crash_count": 2
+    },
+    "user_crash_status": [
+      "duplicate"
+    ]
+  },
+  "now": "2025-11-22T12:13"
+}

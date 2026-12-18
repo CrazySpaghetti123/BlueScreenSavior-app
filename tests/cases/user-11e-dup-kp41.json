@@ -1,0 +1,28 @@
+{
+  "name": "使用者補登：和 Event 41 附帶代碼的當機重複：不計入",
+  "live": true,
+  "events": [],
+  "system_events": [
+    {
+      "time": "2025-10-03T22:18",
+      "kind": "kp41",
+      "code": "0x124"
+    }
+  ],
+  "user_crashes": [
+    {
+      "time": "2025-10-03T22:13",
+      "code": "0x124",
+      "source": "photo"
+    }
+  ],
+  "expect": {
+    "features": {
+      "crash_count": 1
+    },
+    "user_crash_status": [
+      "duplicate"
+    ]
+  },
+  "now": "2025-11-22T12:13"
+}

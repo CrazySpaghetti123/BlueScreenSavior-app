@@ -1,0 +1,1 @@
+cJSON v1.7.19, https://github.com/DaveGamble/cJSON (MIT)，原封不動，請勿修改

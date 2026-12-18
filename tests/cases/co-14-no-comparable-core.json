@@ -1,0 +1,49 @@
+{
+  "name": "沒有任何兩邊都已知的核心 → 不算改動",
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      {
+        "applied_at": "2025-08-23",
+        "cpu": {
+          "pbo": true,
+          "co_per_core": [
+            -30,
+            null
+          ]
+        }
+      },
+      {
+        "applied_at": "2025-09-22",
+        "cpu": {
+          "pbo": true,
+          "co_per_core": [
+            null,
+            -10
+          ]
+        }
+      }
+    ]
+  },
+  "crashes": [
+    {
+      "time": "2025-09-26T10:13",
+      "code": "0x50"
+    },
+    {
+      "time": "2025-09-29T10:13",
+      "code": "0x50"
+    }
+  ],
+  "now": "2025-10-06",
+  "expect": {
+    "rules_not_hit": [
+      "settings-cpu-onset",
+      "settings-cpu-fixed"
+    ],
+    "features": {
+      "latest_change_count": null,
+      "onset_change_count": null
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "rules": [
+    {
+      "id": "typo-rule",
+      "scope": "single",
+      "when": [ { "feature": "bitflp", "op": "eq", "value": true } ],
+      "effects": [ { "cause": "memory_instability", "score": 30 } ],
+      "evidence": { "zh-TW": "拼錯特徵名稱的規則" }
+    },
+    {
+      "id": "good-rule",
+      "scope": "single",
+      "when": [ { "feature": "code", "op": "eq", "value": "0x1A" } ],
+      "effects": [ { "cause": "memory_instability", "score": 30 } ],
+      "evidence": { "zh-TW": "正常的規則" }
+    }
+  ]
+}

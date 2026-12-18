@@ -1,0 +1,7 @@
+-std=c11
+-Wall
+-Wextra
+-Ithird_party/cjson
+-Ithird_party/webview2/include
+-Isrc
+--target=x86_64-w64-mingw32

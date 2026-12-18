@@ -1,0 +1,2 @@
+/* Program icon, shared by BlueScreenSavior.exe (through gui.rc) and diagnose.exe (ASCII only) */
+1 ICON "../assets/app.ico"

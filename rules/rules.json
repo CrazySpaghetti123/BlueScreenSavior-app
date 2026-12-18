@@ -1,0 +1,514 @@
+{
+  "version": "2026-12-17.3",
+  "_note": "診斷規則。when 內的條件全部成立才算命中；score 可為負數（反證）。evidence 中的 {特徵名稱} 會換成實際值。evidence_variants（選填）：命中後依序採用第一個條件成立的變體文字，只影響文字，不影響命中與分數。權重為人工初估，之後用案例校正。條件值與分數可寫成 \"$常數名稱\"，引用下方 constants。",
+  "constants": {
+    "_note": "設定規則的門檻與分數集中在這裡，校正時只改這一區。天數為日曆天數。",
+    "ONSET_QUIET_DAYS_MIN": 3,
+    "FIXED_DAYS_MIN": 7,
+    "SCORE_SETTINGS_ONSET": 40,
+    "SCORE_SETTINGS_ONSET_OTHER": -20,
+    "SCORE_SETTINGS_MULTI_ONSET": 15,
+    "SCORE_SETTINGS_FIXED": 40,
+    "SCORE_SETTINGS_FIXED_OTHER": -30,
+    "SCORE_SETTINGS_STILL": -20,
+    "_note_whea": "沒有藍屏的處理器硬體錯誤重開機（WHEA-Logger 18）：比 0x124 藍屏（40/10/10）低一級。記憶體只有間接證據，所以更低；已有 0x124 時不加。只計第一次藍屏前 WHEA_LOOKBACK_DAYS 天起的事件（經驗值）。",
+    "WHEA_LOOKBACK_DAYS": 90,
+    "SCORE_WHEA_FATAL": 30,
+    "SCORE_WHEA_FATAL_MEMORY": 5,
+    "SCORE_WHEA_FATAL_OTHER": 10,
+    "_note_crash_state": "當機期間設定本身很激進時的小額加分（群組 crash-state）：只補 onset／fixed 等設定規則沒給到的差額，每個原因合計不超過 CRASH_STATE_CAP。CO 的兩段門檻要一起改：CRASH_CO_MILD_LOWER = CRASH_CO_STRONG + 1。",
+    "CRASH_STATE_CAP": 20,
+    "CRASH_STATE_WEAK_MAX": 10,
+    "CRASH_BOOST_MIN": 100,
+    "SCORE_CRASH_BOOST": 10,
+    "CRASH_CO_MILD": -10,
+    "CRASH_CO_MILD_LOWER": -24,
+    "CRASH_CO_STRONG": -25,
+    "SCORE_CRASH_CO_MILD": 5,
+    "SCORE_CRASH_CO_STRONG": 10,
+    "SCORE_CRASH_RAM_PROFILE": 5,
+    "SCORE_CRASH_GPU_OC": 5,
+    "SCORE_CRASH_GPU_UNDERVOLT": 5
+  },
+  "cap_groups": {
+    "_note": "上限群組：群組內規則給同一原因的分數合計不超過 cap，並扣掉同 scope（yield_to_scope）非群組規則已給的正分（只補差額）。群組內單一 effect 不得超過 weak_max，也不得為負。",
+    "crash-state": { "cap": "$CRASH_STATE_CAP", "weak_max": "$CRASH_STATE_WEAK_MAX", "yield_to_scope": "settings" }
+  },
+  "rules": [
+    {
+      "id": "bitflip-addr",
+      "scope": "single",
+      "when": [
+        { "feature": "bitflip", "op": "eq", "value": true }
+      ],
+      "effects": [
+        { "cause": "memory_instability", "score": 30 },
+        { "cause": "cpu_instability", "score": 20 }
+      ],
+      "evidence": {
+        "zh-TW": "出錯位址與 {bitflip_module} 只差 1 個位元（bit {bitflip_bit}），這是典型的硬體位元翻轉",
+        "en": "Faulting address is one bit (bit {bitflip_bit}) away from {bitflip_module}: a typical hardware bit flip"
+      }
+    },
+    {
+      "id": "whea-124",
+      "scope": "single",
+      "when": [
+        { "feature": "code", "op": "eq", "value": "0x124" }
+      ],
+      "effects": [
+        { "cause": "cpu_instability", "score": 40 },
+        { "cause": "memory_instability", "score": 10 },
+        { "cause": "thermal_power", "score": 10 }
+      ],
+      "evidence": {
+        "zh-TW": "0x124 是硬體自己回報的無法修正錯誤，幾乎一定是硬體問題",
+        "en": "0x124 is an uncorrectable error reported by the hardware itself"
+      }
+    },
+    {
+      "id": "clock-watchdog-101",
+      "scope": "single",
+      "when": [
+        { "feature": "code", "op": "eq", "value": "0x101" }
+      ],
+      "effects": [
+        { "cause": "cpu_instability", "score": 40 }
+      ],
+      "evidence": {
+        "zh-TW": "0x101 代表有 CPU 核心停止回應，常見於 CPU 電壓不足（Curve Optimizer／降壓過頭）",
+        "en": "0x101 means a CPU core stopped responding, common with insufficient CPU voltage"
+      }
+    },
+    {
+      "id": "memory-management-1a",
+      "scope": "single",
+      "when": [
+        { "feature": "code", "op": "eq", "value": "0x1A" }
+      ],
+      "effects": [
+        { "cause": "memory_instability", "score": 30 }
+      ],
+      "evidence": {
+        "zh-TW": "0x1A 代表記憶體管理的資料結構損壞，常見於記憶體不穩定",
+        "en": "0x1A means memory manager structures were corrupted, common with unstable RAM"
+      }
+    },
+    {
+      "id": "irql-in-os",
+      "scope": "single",
+      "when": [
+        { "feature": "code", "op": "in", "value": ["0x0A", "0x50"] },
+        { "feature": "fault_module_is_os", "op": "eq", "value": true }
+      ],
+      "effects": [
+        { "cause": "memory_instability", "score": 10 },
+        { "cause": "cpu_instability", "score": 10 }
+      ],
+      "evidence": {
+        "zh-TW": "出錯位置在 Windows 內建模組 {fault_module}，沒有第三方驅動程式涉入",
+        "en": "The fault is inside the Windows module {fault_module}; no third-party driver involved"
+      }
+    },
+    {
+      "id": "third-party-fault",
+      "scope": "single",
+      "when": [
+        { "feature": "fault_module_is_third_party", "op": "eq", "value": true }
+      ],
+      "effects": [
+        { "cause": "driver", "score": 40 },
+        { "cause": "memory_instability", "score": -10 },
+        { "cause": "cpu_instability", "score": -10 }
+      ],
+      "evidence": {
+        "zh-TW": "出錯位置在第三方驅動程式 {fault_module}",
+        "en": "The fault is inside the third-party driver {fault_module}"
+      }
+    },
+    {
+      "id": "mixed-codes-os",
+      "scope": "history",
+      "when": [
+        { "feature": "distinct_codes", "op": "gte", "value": 2 },
+        { "feature": "all_fault_in_os", "op": "eq", "value": true }
+      ],
+      "effects": [
+        { "cause": "memory_instability", "score": 20 },
+        { "cause": "cpu_instability", "score": 20 }
+      ],
+      "evidence": {
+        "zh-TW": "{crash_count} 次當機出現 {distinct_codes} 種不同的錯誤代碼，而且看得到出錯位置的都指向 Windows 內建模組。錯誤五花八門、卻沒有固定嫌犯，是硬體不穩定的典型模式",
+        "en": "{crash_count} crashes show {distinct_codes} different codes, and every known fault location is inside Windows modules: varied errors without a consistent culprit typically indicate unstable hardware"
+      }
+    },
+    {
+      "id": "repeated-bitflip",
+      "scope": "history",
+      "when": [
+        { "feature": "bitflip_count", "op": "gte", "value": 2 }
+      ],
+      "effects": [
+        { "cause": "memory_instability", "score": 20 },
+        { "cause": "cpu_instability", "score": 10 }
+      ],
+      "evidence": {
+        "zh-TW": "{dump_count} 個 dump 中有 {bitflip_count} 個出現位元翻轉",
+        "en": "{bitflip_count} of {dump_count} dumps show a bit flip"
+      }
+    },
+    {
+      "id": "repeated-driver",
+      "scope": "history",
+      "when": [
+        { "feature": "top_third_party_count", "op": "gte", "value": 2 }
+      ],
+      "effects": [
+        { "cause": "driver", "score": 30 }
+      ],
+      "evidence": {
+        "zh-TW": "第三方驅動程式 {top_third_party} 在 {top_third_party_count} 次當機中都是出錯位置",
+        "en": "Third-party driver {top_third_party} was the faulting module in {top_third_party_count} crashes"
+      }
+    },
+    {
+      "id": "whea-fatal-cpu",
+      "scope": "history",
+      "when": [
+        { "feature": "hw_reset_count", "op": "gte", "value": 1 },
+        { "feature": "whea_bugcheck_count", "op": "eq", "value": 0 }
+      ],
+      "effects": [
+        { "cause": "cpu_instability", "score": "$SCORE_WHEA_FATAL" },
+        { "cause": "memory_instability", "score": "$SCORE_WHEA_FATAL_MEMORY" },
+        { "cause": "thermal_power", "score": "$SCORE_WHEA_FATAL_OTHER" }
+      ],
+      "evidence": {
+        "zh-TW": "另有 {hw_reset_count} 次處理器硬體錯誤造成的重開機，沒有藍屏（最近一次 {hw_reset_latest}）；不一定和這些藍屏是同一個原因",
+        "en": "{hw_reset_count} additional restarts were caused by processor hardware errors without a blue screen (latest {hw_reset_latest}); they may not share a cause with these crashes"
+      }
+    },
+    {
+      "id": "settings-ram-onset",
+      "scope": "settings",
+      "when": [
+        { "feature": "onset_ram_changed", "op": "eq", "value": true },
+        { "feature": "onset_change_count", "op": "eq", "value": 1 },
+        { "feature": "onset_ram_direction", "op": "ne", "value": "conservative" },
+        { "feature": "onset_quiet_days", "op": "gte", "value": "$ONSET_QUIET_DAYS_MIN" }
+      ],
+      "effects": [
+        { "cause": "memory_instability", "score": "$SCORE_SETTINGS_ONSET" },
+        { "cause": "cpu_instability", "score": "$SCORE_SETTINGS_ONSET_OTHER" }
+      ],
+      "evidence": {
+        "zh-TW": "{onset_date} 只改了記憶體設定（{onset_diff}）之後才開始當機，之前 {onset_quiet_days} 天都沒有當機",
+        "en": "Crashes started only after the memory change on {onset_date} ({onset_diff}); no crashes in the {onset_quiet_days} days before"
+      },
+      "evidence_variants": [
+        {
+          "when": { "feature": "onset_event", "op": "eq", "value": "bios_update_reset" },
+          "evidence": {
+            "zh-TW": "{onset_date} BIOS 更新重置後，記錄到的記憶體設定{onset_ram_direction_text}（{onset_diff}），之後才開始當機，之前 {onset_quiet_days} 天都沒有當機；也可能是新版 BIOS 本身的影響",
+            "en": "Crashes started only after a BIOS update reset on {onset_date} changed the recorded memory settings ({onset_diff}; direction: {onset_ram_direction}); no crashes in the {onset_quiet_days} days before; the new BIOS itself may also be a factor"
+          }
+        }
+      ]
+    },
+    {
+      "id": "settings-cpu-onset",
+      "scope": "settings",
+      "when": [
+        { "feature": "onset_cpu_changed", "op": "eq", "value": true },
+        { "feature": "onset_change_count", "op": "eq", "value": 1 },
+        { "feature": "onset_cpu_direction", "op": "ne", "value": "conservative" },
+        { "feature": "onset_quiet_days", "op": "gte", "value": "$ONSET_QUIET_DAYS_MIN" }
+      ],
+      "effects": [
+        { "cause": "cpu_instability", "score": "$SCORE_SETTINGS_ONSET" },
+        { "cause": "memory_instability", "score": "$SCORE_SETTINGS_ONSET_OTHER" }
+      ],
+      "evidence": {
+        "zh-TW": "{onset_date} 只改了 CPU 設定（{onset_diff}）之後才開始當機，之前 {onset_quiet_days} 天都沒有當機",
+        "en": "Crashes started only after the CPU change on {onset_date} ({onset_diff}); no crashes in the {onset_quiet_days} days before"
+      },
+      "evidence_variants": [
+        {
+          "when": { "feature": "onset_event", "op": "eq", "value": "bios_update_reset" },
+          "evidence": {
+            "zh-TW": "{onset_date} BIOS 更新重置後，記錄到的 CPU 設定{onset_cpu_direction_text}（{onset_diff}），之後才開始當機，之前 {onset_quiet_days} 天都沒有當機；也可能是新版 BIOS 本身的影響",
+            "en": "Crashes started only after a BIOS update reset on {onset_date} changed the recorded CPU settings ({onset_diff}; direction: {onset_cpu_direction}); no crashes in the {onset_quiet_days} days before; the new BIOS itself may also be a factor"
+          }
+        }
+      ]
+    },
+    {
+      "id": "settings-gpu-onset",
+      "scope": "settings",
+      "when": [
+        { "feature": "onset_gpu_changed", "op": "eq", "value": true },
+        { "feature": "onset_change_count", "op": "eq", "value": 1 },
+        { "feature": "onset_gpu_direction", "op": "ne", "value": "conservative" },
+        { "feature": "onset_quiet_days", "op": "gte", "value": "$ONSET_QUIET_DAYS_MIN" }
+      ],
+      "effects": [
+        { "cause": "gpu_instability", "score": "$SCORE_SETTINGS_ONSET" }
+      ],
+      "evidence": {
+        "zh-TW": "{onset_date} 只改了顯示卡超頻（{onset_diff}）之後才開始當機，之前 {onset_quiet_days} 天都沒有當機",
+        "en": "Crashes started only after the GPU overclock change on {onset_date} ({onset_diff}); no crashes in the {onset_quiet_days} days before"
+      }
+    },
+    {
+      "id": "settings-multi-onset",
+      "scope": "settings",
+      "when": [
+        { "feature": "onset_change_count", "op": "gte", "value": 2 },
+        { "feature": "onset_quiet_days", "op": "gte", "value": "$ONSET_QUIET_DAYS_MIN" }
+      ],
+      "effects": [
+        { "cause": "memory_instability", "score": "$SCORE_SETTINGS_MULTI_ONSET" },
+        { "cause": "cpu_instability", "score": "$SCORE_SETTINGS_MULTI_ONSET" }
+      ],
+      "evidence": {
+        "zh-TW": "{onset_date} 同時改了 {onset_change_count} 組設定（{onset_diff}）之後開始當機，無法分辨是哪一項造成的；建議一次只改一項",
+        "en": "Crashes started after changing {onset_change_count} groups of settings at once on {onset_date} ({onset_diff}); change one thing at a time to tell which one caused it"
+      },
+      "evidence_variants": [
+        {
+          "when": { "feature": "onset_event", "op": "eq", "value": "bios_update_reset" },
+          "evidence": {
+            "zh-TW": "{onset_date} BIOS 更新重置的同一筆紀錄有 {onset_change_count} 組設定改變（{onset_diff}），之後開始當機，無法分辨是哪一項造成的；也可能是新版 BIOS 本身的影響；建議一次只改一項",
+            "en": "Crashes started after a BIOS update reset on {onset_date} changed {onset_change_count} groups of recorded settings ({onset_diff}); the new BIOS itself may also be a factor; change one thing at a time to tell which one caused it"
+          }
+        }
+      ]
+    },
+    {
+      "id": "settings-ram-fixed",
+      "scope": "settings",
+      "when": [
+        { "feature": "ram_last_crash_count", "op": "eq", "value": 0 },
+        { "feature": "ram_last_days", "op": "gte", "value": "$FIXED_DAYS_MIN" },
+        { "feature": "ram_last_prev_crash_count", "op": "gte", "value": 1 },
+        { "feature": "ram_last_change_count", "op": "eq", "value": 1 },
+        { "feature": "ram_last_direction", "op": "eq", "value": "conservative" }
+      ],
+      "effects": [
+        { "cause": "memory_instability", "score": "$SCORE_SETTINGS_FIXED" },
+        { "cause": "cpu_instability", "score": "$SCORE_SETTINGS_FIXED_OTHER" }
+      ],
+      "evidence": {
+        "zh-TW": "{ram_last_date} 只把記憶體調保守（{ram_last_diff}）之後，{ram_last_days} 天都沒有再當機（之前那組設定當機 {ram_last_prev_crash_count} 次）",
+        "en": "No crashes in the {ram_last_days} days since memory was made more conservative on {ram_last_date} ({ram_last_diff}); the previous settings crashed {ram_last_prev_crash_count} times"
+      },
+      "evidence_variants": [
+        {
+          "when": { "feature": "ram_last_event", "op": "eq", "value": "bios_update_reset" },
+          "evidence": {
+            "zh-TW": "{ram_last_date} BIOS 更新重置後，記錄到的記憶體設定變保守（{ram_last_diff}），{ram_last_days} 天都沒有再當機（之前那組設定當機 {ram_last_prev_crash_count} 次）；也可能是新版 BIOS 本身的影響",
+            "en": "No crashes in the {ram_last_days} days since a BIOS update reset on {ram_last_date} made the recorded memory settings more conservative ({ram_last_diff}); the previous settings crashed {ram_last_prev_crash_count} times; the new BIOS itself may also be a factor"
+          }
+        }
+      ]
+    },
+    {
+      "id": "settings-cpu-fixed",
+      "scope": "settings",
+      "when": [
+        { "feature": "cpu_last_crash_count", "op": "eq", "value": 0 },
+        { "feature": "cpu_last_days", "op": "gte", "value": "$FIXED_DAYS_MIN" },
+        { "feature": "cpu_last_prev_crash_count", "op": "gte", "value": 1 },
+        { "feature": "cpu_last_change_count", "op": "eq", "value": 1 },
+        { "feature": "cpu_last_direction", "op": "eq", "value": "conservative" }
+      ],
+      "effects": [
+        { "cause": "cpu_instability", "score": "$SCORE_SETTINGS_FIXED" },
+        { "cause": "memory_instability", "score": "$SCORE_SETTINGS_FIXED_OTHER" }
+      ],
+      "evidence": {
+        "zh-TW": "{cpu_last_date} 只把 CPU 調保守（{cpu_last_diff}）之後，{cpu_last_days} 天都沒有再當機（之前那組設定當機 {cpu_last_prev_crash_count} 次）",
+        "en": "No crashes in the {cpu_last_days} days since the CPU was made more conservative on {cpu_last_date} ({cpu_last_diff}); the previous settings crashed {cpu_last_prev_crash_count} times"
+      },
+      "evidence_variants": [
+        {
+          "when": { "feature": "cpu_last_event", "op": "eq", "value": "bios_update_reset" },
+          "evidence": {
+            "zh-TW": "{cpu_last_date} BIOS 更新重置後，記錄到的 CPU 設定變保守（{cpu_last_diff}），{cpu_last_days} 天都沒有再當機（之前那組設定當機 {cpu_last_prev_crash_count} 次）；也可能是新版 BIOS 本身的影響",
+            "en": "No crashes in the {cpu_last_days} days since a BIOS update reset on {cpu_last_date} made the recorded CPU settings more conservative ({cpu_last_diff}); the previous settings crashed {cpu_last_prev_crash_count} times; the new BIOS itself may also be a factor"
+          }
+        }
+      ]
+    },
+    {
+      "id": "settings-ram-still",
+      "scope": "settings",
+      "when": [
+        { "feature": "ram_last_crash_count", "op": "gte", "value": 1 },
+        { "feature": "ram_last_direction", "op": "eq", "value": "conservative" }
+      ],
+      "effects": [
+        { "cause": "memory_instability", "score": "$SCORE_SETTINGS_STILL" }
+      ],
+      "evidence": {
+        "zh-TW": "{ram_last_date} 已經把記憶體調保守（{ram_last_diff}），之後仍當機 {ram_last_crash_count} 次",
+        "en": "Memory was made more conservative on {ram_last_date} ({ram_last_diff}), yet {ram_last_crash_count} crashes followed"
+      },
+      "evidence_variants": [
+        {
+          "when": { "feature": "ram_last_event", "op": "eq", "value": "bios_update_reset" },
+          "evidence": {
+            "zh-TW": "{ram_last_date} BIOS 更新重置後，記錄到的記憶體設定已經變保守（{ram_last_diff}），之後仍當機 {ram_last_crash_count} 次",
+            "en": "A BIOS update reset on {ram_last_date} made the recorded memory settings more conservative ({ram_last_diff}), yet {ram_last_crash_count} crashes followed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "settings-cpu-still",
+      "scope": "settings",
+      "when": [
+        { "feature": "cpu_last_crash_count", "op": "gte", "value": 1 },
+        { "feature": "cpu_last_direction", "op": "eq", "value": "conservative" }
+      ],
+      "effects": [
+        { "cause": "cpu_instability", "score": "$SCORE_SETTINGS_STILL" }
+      ],
+      "evidence": {
+        "zh-TW": "{cpu_last_date} 已經把 CPU 調保守（{cpu_last_diff}），之後仍當機 {cpu_last_crash_count} 次",
+        "en": "The CPU was made more conservative on {cpu_last_date} ({cpu_last_diff}), yet {cpu_last_crash_count} crashes followed"
+      },
+      "evidence_variants": [
+        {
+          "when": { "feature": "cpu_last_event", "op": "eq", "value": "bios_update_reset" },
+          "evidence": {
+            "zh-TW": "{cpu_last_date} BIOS 更新重置後，記錄到的 CPU 設定已經變保守（{cpu_last_diff}），之後仍當機 {cpu_last_crash_count} 次",
+            "en": "A BIOS update reset on {cpu_last_date} made the recorded CPU settings more conservative ({cpu_last_diff}), yet {cpu_last_crash_count} crashes followed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "crash-state-cpu-boost",
+      "scope": "settings",
+      "cap_group": "crash-state",
+      "when": [
+        { "feature": "crash_cpu_boost", "op": "gte", "value": "$CRASH_BOOST_MIN" }
+      ],
+      "effects": [
+        { "cause": "cpu_instability", "score": "$SCORE_CRASH_BOOST" }
+      ],
+      "evidence": {
+        "zh-TW": "當機期間（{crash_cpu_boost_at}）的 Boost Override 為 +{crash_cpu_boost} MHz，屬於激進設定",
+        "en": "During the crashing period ({crash_cpu_boost_at}) Boost Override was +{crash_cpu_boost} MHz, an aggressive setting"
+      }
+    },
+    {
+      "id": "crash-state-cpu-co-mild",
+      "scope": "settings",
+      "cap_group": "crash-state",
+      "when": [
+        { "feature": "crash_cpu_co", "op": "lte", "value": "$CRASH_CO_MILD" },
+        { "feature": "crash_cpu_co", "op": "gte", "value": "$CRASH_CO_MILD_LOWER" }
+      ],
+      "effects": [
+        { "cause": "cpu_instability", "score": "$SCORE_CRASH_CO_MILD" }
+      ],
+      "evidence": {
+        "zh-TW": "當機期間（{crash_cpu_co_at}）的 Curve Optimizer 全核為 {crash_cpu_co}，屬於較激進的降壓",
+        "en": "During the crashing period ({crash_cpu_co_at}) Curve Optimizer all-core was {crash_cpu_co}, a fairly aggressive undervolt"
+      }
+    },
+    {
+      "id": "crash-state-cpu-co-strong",
+      "scope": "settings",
+      "cap_group": "crash-state",
+      "when": [
+        { "feature": "crash_cpu_co", "op": "lte", "value": "$CRASH_CO_STRONG" }
+      ],
+      "effects": [
+        { "cause": "cpu_instability", "score": "$SCORE_CRASH_CO_STRONG" }
+      ],
+      "evidence": {
+        "zh-TW": "當機期間（{crash_cpu_co_at}）的 Curve Optimizer 全核為 {crash_cpu_co}，屬於激進的降壓",
+        "en": "During the crashing period ({crash_cpu_co_at}) Curve Optimizer all-core was {crash_cpu_co}, an aggressive undervolt"
+      }
+    },
+    {
+      "id": "crash-state-cpu-co-core-mild",
+      "scope": "settings",
+      "cap_group": "crash-state",
+      "when": [
+        { "feature": "crash_cpu_co_core_min", "op": "lte", "value": "$CRASH_CO_MILD" },
+        { "feature": "crash_cpu_co_core_min", "op": "gte", "value": "$CRASH_CO_MILD_LOWER" }
+      ],
+      "effects": [
+        { "cause": "cpu_instability", "score": "$SCORE_CRASH_CO_MILD" }
+      ],
+      "evidence": {
+        "zh-TW": "當機期間（{crash_cpu_co_core_at}）的每核心 Curve Optimizer 最低為 {crash_cpu_co_core_min}（{crash_cpu_co_core_dist}），屬於較激進的降壓",
+        "en": "During the crashing period ({crash_cpu_co_core_at}) the lowest per-core Curve Optimizer value was {crash_cpu_co_core_min} ({crash_cpu_co_core_dist}), a fairly aggressive undervolt"
+      }
+    },
+    {
+      "id": "crash-state-cpu-co-core-strong",
+      "scope": "settings",
+      "cap_group": "crash-state",
+      "when": [
+        { "feature": "crash_cpu_co_core_min", "op": "lte", "value": "$CRASH_CO_STRONG" }
+      ],
+      "effects": [
+        { "cause": "cpu_instability", "score": "$SCORE_CRASH_CO_STRONG" }
+      ],
+      "evidence": {
+        "zh-TW": "當機期間（{crash_cpu_co_core_at}）的每核心 Curve Optimizer 最低為 {crash_cpu_co_core_min}（{crash_cpu_co_core_dist}），屬於激進的降壓",
+        "en": "During the crashing period ({crash_cpu_co_core_at}) the lowest per-core Curve Optimizer value was {crash_cpu_co_core_min} ({crash_cpu_co_core_dist}), an aggressive undervolt"
+      }
+    },
+    {
+      "id": "crash-state-ram-profile",
+      "scope": "settings",
+      "cap_group": "crash-state",
+      "when": [
+        { "feature": "crash_ram_profile", "op": "in", "value": ["xmp", "expo"] }
+      ],
+      "effects": [
+        { "cause": "memory_instability", "score": "$SCORE_CRASH_RAM_PROFILE" }
+      ],
+      "evidence": {
+        "zh-TW": "當機期間（{crash_ram_profile_at}）的記憶體使用 {crash_ram_profile} 設定檔（廠商驗證過的超頻，可能仍不適合這套 CPU／主機板）",
+        "en": "During the crashing period ({crash_ram_profile_at}) memory ran its {crash_ram_profile} profile (vendor-validated overclock that may still not suit this CPU/board)"
+      }
+    },
+    {
+      "id": "crash-state-gpu-oc",
+      "scope": "settings",
+      "cap_group": "crash-state",
+      "when": [
+        { "feature": "crash_gpu_oc", "op": "eq", "value": true }
+      ],
+      "effects": [
+        { "cause": "gpu_instability", "score": "$SCORE_CRASH_GPU_OC" }
+      ],
+      "evidence": {
+        "zh-TW": "當機期間（{crash_gpu_oc_at}）的顯示卡有超頻（gpu.oc 為 on）",
+        "en": "During the crashing period ({crash_gpu_oc_at}) the graphics card was overclocked (gpu.oc on)"
+      }
+    },
+    {
+      "id": "crash-state-gpu-undervolt",
+      "scope": "settings",
+      "cap_group": "crash-state",
+      "when": [
+        { "feature": "crash_gpu_undervolt", "op": "eq", "value": true }
+      ],
+      "effects": [
+        { "cause": "gpu_instability", "score": "$SCORE_CRASH_GPU_UNDERVOLT" }
+      ],
+      "evidence": {
+        "zh-TW": "當機期間（{crash_gpu_undervolt_at}）的顯示卡使用曲線降壓（gpu.undervolt 為 on）",
+        "en": "During the crashing period ({crash_gpu_undervolt_at}) the graphics card used a curve undervolt (gpu.undervolt on)"
+      }
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "name": "使用者補登：補登之間重複：只計一次",
+  "crashes": [
+    {
+      "time": "2025-09-26T21:47",
+      "code": "0x50",
+      "dump": "092625-3111-01.dmp",
+      "params": [
+        "0x1",
+        "0x2",
+        "0x3",
+        "0x4"
+      ]
+    }
+  ],
+  "live": true,
+  "events": [
+    {
+      "time": "2025-09-26T21:47",
+      "code": "0x50",
+      "dump": "092625-3111-01.dmp",
+      "params": [
+        "0x1",
+        "0x2",
+        "0x3",
+        "0x4"
+      ]
+    }
+  ],
+  "user_crashes": [
+    {
+      "time": "2025-10-25T20:13",
+      "code": "0x124",
+      "source": "photo"
+    },
+    {
+      "time": "2025-10-25",
+      "code": "0x124",
+      "source": "memory"
+    },
+    {
+      "time": "2025-10-26",
+      "code": "0x124",
+      "source": "photo"
+    }
+  ],
+  "expect": {
+    "features": {
+      "crash_count": 3
+    },
+    "user_crash_status": [
+      "counted",
+      "duplicate_user",
+      "counted"
+    ],
+    "report": {
+      "html_contains": [
+        "另一筆補登"
+      ]
+    }
+  },
+  "now": "2025-11-22T12:13"
+}

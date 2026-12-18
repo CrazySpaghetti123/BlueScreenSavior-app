@@ -1,0 +1,9 @@
+{
+  "rules": [
+    {
+      "id": "missing-comma",
+      "scope": "single"
+      "when": []
+    }
+  ]
+}

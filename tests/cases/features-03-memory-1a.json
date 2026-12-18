@@ -1,0 +1,5 @@
+{
+  "name": "構造特徵：0x1A MEMORY_MANAGEMENT",
+  "features": { "code": "0x1A" },
+  "expect": { "top_cause": "memory_instability", "min_level": "medium", "rules_hit": ["memory-management-1a"] }
+}

@@ -1,0 +1,5 @@
+/* diagnose.exe resources (UTF-8: build with windres --codepage=65001) */
+#include "app_icon.rc"
+#define APP_FILE "diagnose.exe"
+#define APP_DESC "藍屏翻譯機（命令列版）"
+#include "version_info.rc"

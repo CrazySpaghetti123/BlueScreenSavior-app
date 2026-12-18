@@ -1,0 +1,57 @@
+{
+  "name": "每核心→每核心：只比較兩邊已知的核心，並註明無法比較的核數（Q3）→ fixed 成立",
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      {
+        "applied_at": "2025-09-22",
+        "cpu": {
+          "pbo": true,
+          "co_per_core": [
+            -30,
+            null,
+            -20
+          ]
+        }
+      },
+      {
+        "applied_at": "2025-10-11",
+        "cpu": {
+          "pbo": true,
+          "co_per_core": [
+            -15,
+            -20,
+            null
+          ]
+        }
+      }
+    ]
+  },
+  "crashes": [
+    {
+      "time": "2025-09-26T10:13",
+      "code": "0x50"
+    },
+    {
+      "time": "2025-09-29T10:13",
+      "code": "0x50"
+    }
+  ],
+  "now": "2025-10-27",
+  "expect": {
+    "scores": {
+      "cpu_instability": 40
+    },
+    "rules_hit": [
+      "settings-cpu-fixed",
+      "crash-state-cpu-co-core-strong"
+    ],
+    "effective": {
+      "crash-state-cpu-co-core-strong": 0
+    },
+    "features": {
+      "latest_cpu_direction": "conservative",
+      "latest_diff": "co_per_core 最低 -30→-20（3 核：1 核較不負、2 核無法比較）"
+    }
+  }
+}

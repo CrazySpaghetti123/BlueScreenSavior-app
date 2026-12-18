@@ -1,0 +1,57 @@
+{
+  "name": "快照脈絡：重置後變保守，不再當機（有事件）",
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      {
+        "applied_at": "2025-09-22",
+        "cpu": {
+          "pbo": true,
+          "co_all_core": -20
+        }
+      },
+      {
+        "applied_at": "2025-10-11",
+        "cpu": {
+          "pbo": false,
+          "co_all_core": 0
+        },
+        "event": "bios_update_reset"
+      }
+    ]
+  },
+  "crashes": [
+    {
+      "time": "2025-09-26T10:13",
+      "code": "0x50"
+    },
+    {
+      "time": "2025-10-01T10:13",
+      "code": "0x50"
+    }
+  ],
+  "now": "2025-10-21",
+  "expect": {
+    "rules_hit": [
+      "settings-cpu-fixed"
+    ],
+    "scores": {
+      "cpu_instability": 40,
+      "memory_instability": -30,
+      "gpu_instability": 0
+    },
+    "features": {
+      "latest_event": "bios_update_reset"
+    },
+    "report": {
+      "html_contains": [
+        "2025-10-11 BIOS 更新重置後，記錄到的 CPU 設定變保守（pbo on→off、co_all_core -20→0），10 天都沒有再當機（之前那組設定當機 2 次）；也可能是新版 BIOS 本身的影響",
+        "事件：BIOS 更新重置"
+      ],
+      "html_not_contains": [
+        "只把 CPU 調保守",
+        "2025-10-11 只把 CPU 調保守"
+      ]
+    }
+  }
+}

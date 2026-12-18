@@ -1,0 +1,12 @@
+{
+  "_note": "錯誤處理測試：settings 規則使用了 single 範圍的特徵 bitflip",
+  "rules": [
+    {
+      "id": "bad-scope",
+      "scope": "settings",
+      "when": [ { "feature": "bitflip", "op": "eq", "value": true } ],
+      "effects": [ { "cause": "memory_instability", "score": 10 } ],
+      "evidence": { "zh-TW": "測試用" }
+    }
+  ]
+}

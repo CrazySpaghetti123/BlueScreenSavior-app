@@ -1,0 +1,57 @@
+{
+  "name": "全核 0 改成每核心 -25 後開始當機 → onset +40，每核心規則實際貢獻 0",
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      {
+        "applied_at": "2025-08-23",
+        "cpu": {
+          "pbo": true,
+          "co_all_core": 0
+        }
+      },
+      {
+        "applied_at": "2025-09-22",
+        "cpu": {
+          "pbo": true,
+          "co_per_core": [
+            -25,
+            0
+          ]
+        }
+      }
+    ]
+  },
+  "crashes": [
+    {
+      "time": "2025-09-26T10:13",
+      "code": "0x50"
+    },
+    {
+      "time": "2025-09-29T10:13",
+      "code": "0x50"
+    }
+  ],
+  "now": "2025-10-06",
+  "expect": {
+    "scores": {
+      "cpu_instability": 40
+    },
+    "rules_hit": [
+      "settings-cpu-onset",
+      "crash-state-cpu-co-core-strong"
+    ],
+    "effective": {
+      "crash-state-cpu-co-core-strong": 0
+    },
+    "features": {
+      "onset_cpu_direction": "aggressive",
+      "onset_diff": "co_all_core 0→co_per_core 最低 -25（2 核：1 核更負、1 核不變）"
+    },
+    "report": {
+      "text_not_contains": [
+        "每核心 Curve Optimizer 最低"
+      ]
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "name": "新欄位：PBO Limits manual→motherboard 無法比較，CPU 方向為 unknown",
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      {
+        "applied_at": "2025-08-23",
+        "cpu": {
+          "pbo": true,
+          "pbo_limits": "manual",
+          "ppt": 120,
+          "tdc": 80,
+          "edc": 125
+        }
+      },
+      {
+        "applied_at": "2025-09-22",
+        "cpu": {
+          "pbo": true,
+          "pbo_limits": "motherboard"
+        }
+      }
+    ]
+  },
+  "crashes": [
+    {
+      "time": "2025-09-01T10:13",
+      "code": "0x50"
+    },
+    {
+      "time": "2025-09-11T10:13",
+      "code": "0x0A"
+    }
+  ],
+  "now": "2025-11-06",
+  "expect": {
+    "rules_not_hit": [
+      "settings-cpu-fixed"
+    ],
+    "features": {
+      "latest_cpu_direction": "unknown",
+      "latest_diff": "pbo_limits manual→motherboard"
+    }
+  }
+}

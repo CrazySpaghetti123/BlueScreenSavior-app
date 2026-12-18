@@ -1,0 +1,22 @@
+{
+  "name": "設定：RAM 已調保守仍然當機（記憶體扣分）",
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      { "applied_at": "2025-09-22", "ram": { "freq": 3600 } },
+      { "applied_at": "2025-10-01", "ram": { "freq": 3200 } }
+    ]
+  },
+  "crashes": [
+    { "time": "2025-09-26T10:13", "code": "0x50" },
+    { "time": "2025-10-03T10:13", "code": "0x0A" },
+    { "time": "2025-10-05T10:13", "code": "0x0A" }
+  ],
+  "now": "2025-10-06",
+  "expect": {
+    "top_cause": "none",
+    "rules_hit": ["settings-ram-still"],
+    "rules_not_hit": ["settings-ram-fixed"],
+    "features": { "latest_crash_count": 2, "prev_crash_count": 1, "latest_ram_direction": "conservative" }
+  }
+}

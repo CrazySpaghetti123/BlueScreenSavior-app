@@ -1,0 +1,24 @@
+{
+  "_note": "設定紀錄範本。複製成 settings.json（放在 diagnose.exe 旁邊）後修改，或用 diagnose.exe settings add 一問一答新增。applied_at 是本地時間，可寫 \"2026-10-15\" 或 \"2026-10-15T21:30\"。不知道的欄位直接省略；欄位名稱一律小寫；其他資訊（例如每核心 CO）放在 extra。電壓單位是伏特。\"auto\" 表示沒有手動設定（和「不知道」不同），只有 ratio、vcore 可以寫 auto。ram.profile：jedec／xmp／expo／manual。cpu.pbo_limits：disabled／auto／manual／motherboard；ppt（W）、tdc（A）、edc（A）只在 manual 時填。cpu.boost_override：Max CPU Boost Clock Override，單位 MHz，0 表示關閉。gpu.oc：有沒有任何超頻（不記得數值也可以只填這個）；gpu.undervolt：是否用曲線降壓；core_offset、mem_offset 單位 MHz，power_limit 單位 %（100 為預設）。已經寫在 extra 的 PBO Limits、Boost Override，可以用 diagnose.exe settings migrate 搬到新欄位。",
+  "version": 1,
+  "snapshots": [
+    {
+      "applied_at": "2026-10-01",
+      "label": "XMP 3200",
+      "ram": { "profile": "xmp", "freq": 3200, "fclk": 1600, "tcl": 16, "trcd": 18, "trp": 18, "tras": 36, "trfc": 560, "vdimm": 1.35 },
+      "cpu": { "ratio": "auto", "pbo": false, "pbo_limits": "auto", "boost_override": 0, "co_all_core": 0, "vsoc": 1.10 },
+      "gpu": { "oc": false, "core_offset": 0, "mem_offset": 0, "power_limit": 100 },
+      "note": "出廠 XMP 設定"
+    },
+    {
+      "applied_at": "2026-10-15T21:30",
+      "label": "RAM 3466 CL18",
+      "ram": { "profile": "manual", "freq": 3466, "fclk": 1733, "tcl": 18, "trcd": 20, "trp": 20, "tras": 40, "trfc": 560, "vdimm": 1.40 },
+      "cpu": { "ratio": "auto", "pbo": false, "pbo_limits": "auto", "boost_override": 0, "co_all_core": 0, "vsoc": 1.10 },
+      "gpu": { "oc": false, "core_offset": 0, "mem_offset": 0, "power_limit": 100 },
+      "bios_version": "F37",
+      "extra": { "co_per_core": "-25,-20,-20,-15,-25,-20" },
+      "note": "手動把記憶體拉上 3466"
+    }
+  ]
+}

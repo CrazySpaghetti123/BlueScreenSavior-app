@@ -1,0 +1,28 @@
+{
+  "name": "設定：RAM 改回 3200 後 16 天沒再當機",
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      { "applied_at": "2025-09-22", "ram": { "freq": 3200, "tcl": 16 } },
+      { "applied_at": "2025-10-06", "ram": { "freq": 3466, "tcl": 18 } },
+      { "applied_at": "2025-10-16", "ram": { "freq": 3200, "tcl": 16 } }
+    ]
+  },
+  "crashes": [
+    { "time": "2025-10-10T10:13", "code": "0x50" },
+    { "time": "2025-10-11T11:13", "code": "0x0A" },
+    { "time": "2025-10-12T12:13", "code": "0x0A" }
+  ],
+  "now": "2025-11-01",
+  "expect": {
+    "top_cause": "memory_instability",
+    "min_level": "high",
+    "rules_hit": ["settings-ram-fixed", "settings-ram-onset"],
+    "scores": { "memory_instability": 80, "cpu_instability": -50 },
+    "rules_not_hit": ["settings-ram-still"],
+    "features": {
+      "latest_crash_count": 0, "latest_days": 16, "prev_crash_count": 3, "latest_change_count": 1,
+      "latest_ram_changed": true, "latest_ram_direction": "conservative", "latest_date": "2025-10-16"
+    }
+  }
+}

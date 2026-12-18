@@ -1,0 +1,58 @@
+{
+  "name": "硬體事件：只記到月份的改動，該月內的硬體錯誤無法判斷先後，不擋下改善判斷；次月的會擋下",
+  "live": true,
+  "coverage_from": "2025-01-01",
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      {
+        "applied_at": "2025-09-01",
+        "cpu": {
+          "pbo": true,
+          "co_all_core": -30
+        }
+      },
+      {
+        "applied_at": "2025-10-01",
+        "cpu": {
+          "pbo": true,
+          "co_all_core": -10
+        },
+        "date_precision": "month"
+      }
+    ]
+  },
+  "events": [
+    {
+      "time": "2025-09-11T10:52",
+      "code": "0x50",
+      "dump": "a.dmp",
+      "params": [
+        "0x1",
+        "0x0",
+        "0x2",
+        "0x0"
+      ]
+    }
+  ],
+  "now": "2025-11-20",
+  "system_events": [
+    {
+      "time": "2025-10-05T10:00",
+      "kind": "kp41"
+    },
+    {
+      "time": "2025-10-05T10:00",
+      "kind": "e6008"
+    },
+    {
+      "time": "2025-10-05T10:00",
+      "kind": "whea18"
+    }
+  ],
+  "expect": {
+    "rules_hit": [
+      "settings-cpu-fixed"
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+WHEA_UNCORECTABLE_EROR
+whea uncorrectable error
+yesterday
+2026-11-03T20:00
+n
+example.sys

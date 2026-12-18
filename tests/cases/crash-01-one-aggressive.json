@@ -1,0 +1,69 @@
+{
+  "name": "當機期間設定：只有一組激進設定（Boost +100、CO -30）加上當機，沒有 onset／fixed → CPU +20，證據寫明欄位、值與期間",
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      {
+        "applied_at": "2025-09-22",
+        "cpu": {
+          "pbo": true,
+          "boost_override": 100,
+          "co_all_core": -30
+        }
+      }
+    ]
+  },
+  "crashes": [
+    {
+      "time": "2025-09-26T10:13",
+      "code": "0x50"
+    },
+    {
+      "time": "2025-09-29T10:13",
+      "code": "0x50"
+    }
+  ],
+  "now": "2025-10-06",
+  "expect": {
+    "top_cause": "cpu_instability",
+    "scores": {
+      "cpu_instability": 20,
+      "memory_instability": 0,
+      "gpu_instability": 0
+    },
+    "rules_hit": [
+      "crash-state-cpu-boost",
+      "crash-state-cpu-co-strong"
+    ],
+    "rules_not_hit": [
+      "crash-state-cpu-co-mild",
+      "settings-cpu-onset",
+      "settings-cpu-fixed",
+      "settings-multi-onset"
+    ],
+    "effective": {
+      "crash-state-cpu-boost": 10,
+      "crash-state-cpu-co-strong": 10,
+      "crash-state-cpu-co-mild": 0
+    },
+    "features": {
+      "crash_cpu_boost": 100,
+      "crash_cpu_boost_at": "#1，2025-09-22 起，2 次當機",
+      "crash_cpu_co": -30,
+      "crash_cpu_co_at": "#1，2025-09-22 起，2 次當機",
+      "crash_ram_profile": null,
+      "crash_gpu_oc": null,
+      "crash_gpu_undervolt": null
+    },
+    "report": {
+      "html_contains": [
+        "當機期間（#1，2025-09-22 起，2 次當機）的 Boost Override 為 +100 MHz，屬於激進設定",
+        "當機期間（#1，2025-09-22 起，2 次當機）的 Curve Optimizer 全核為 -30，屬於激進的降壓"
+      ],
+      "text_contains": [
+        "Boost Override 為 +100 MHz",
+        "Curve Optimizer 全核為 -30"
+      ]
+    }
+  }
+}

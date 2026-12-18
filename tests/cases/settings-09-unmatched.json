@@ -1,0 +1,16 @@
+{
+  "name": "設定邊界：早於第一筆快照的當機算未對應，onset 沒有值",
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      { "applied_at": "2025-10-11", "ram": { "freq": 3200 } },
+      { "applied_at": "2025-10-16", "ram": { "freq": 3466 } }
+    ]
+  },
+  "crashes": [ { "time": "2025-10-10T10:13", "code": "0x50" }, { "time": "2025-10-17T10:13", "code": "0x50" } ],
+  "now": "2025-10-18",
+  "expect": {
+    "rules_not_hit": ["settings-ram-onset"],
+    "features": { "unmatched_crash_count": 1, "onset_quiet_days": null, "onset_ram_changed": null, "latest_crash_count": 1, "prev_crash_count": 0 }
+  }
+}

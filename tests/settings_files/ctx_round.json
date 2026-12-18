@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "snapshots": [
+    {
+      "applied_at": "2026-09-01",
+      "date_precision": "month",
+      "event": "bios_update_reset",
+      "label": "reset",
+      "ram": {
+        "freq": 3200,
+        "tcl": 16
+      }
+    },
+    {
+      "applied_at": "2026-09-20",
+      "label": "tune",
+      "ram": {
+        "freq": 3466,
+        "tcl": 18
+      }
+    }
+  ]
+}

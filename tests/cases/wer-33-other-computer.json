@@ -1,0 +1,60 @@
+{
+  "name": "錯誤報告：dump 來自別台電腦時不採用",
+  "coverage_from": "2024-12-23",
+  "crashes": [
+    {
+      "time": "2025-09-07T10:52",
+      "code": "0x50",
+      "dump": "renamed.dmp",
+      "params": [
+        "0x1",
+        "0x0",
+        "0x2",
+        "0x0"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "time": "2025-09-11T10:13",
+      "code": "0x0A",
+      "dump": "z.dmp"
+    }
+  ],
+  "system_events": [
+    {
+      "time": "2025-12-07T20:13",
+      "kind": "wer_bluescreen",
+      "code": "0x1E",
+      "dump": "061925-10607-01.dmp",
+      "params": [
+        "0xffffffffc0000005",
+        "0x0",
+        "0x8",
+        "0x0"
+      ],
+      "folder_time": "2025-06-19T12:05",
+      "repeat": 208
+    },
+    {
+      "time": "2025-12-07T20:13",
+      "kind": "wer_bluescreen",
+      "xml": "<Event><System><TimeCreated SystemTime='2025-12-07T12:13:00.0Z'/><Computer>MY-PC</Computer></System><EventData><Data Name='Bucket'>x</Data><Data Name='BucketType'>0</Data><Data Name='EventName'>BlueScreen</Data><Data Name='Response'>無法使用</Data><Data Name='CabId'>0</Data><Data Name='P1'>1e</Data><Data Name='P2'>ffffffffc0000005</Data><Data Name='P3'>0</Data><Data Name='P4'>8</Data><Data Name='P5'>0</Data><Data Name='P6'>10_0_26300</Data><Data Name='P7'/><Data Name='P8'/><Data Name='P9'/><Data Name='P10'/><Data Name='AttachedFiles'/><Data Name='StorePath'/><Data Name='AnalysisSymbol'/><Data Name='Rechecking'>0</Data><Data Name='ReportId'>a</Data><Data Name='ReportStatus'>4</Data></EventData></Event>",
+      "repeat": 1
+    }
+  ],
+  "now": "2025-12-05T12:13",
+  "expect": {
+    "features": {
+      "crash_count": 1
+    },
+    "report": {
+      "html_not_contains": [
+        "錯誤報告"
+      ],
+      "text_not_contains": [
+        "錯誤報告"
+      ]
+    }
+  }
+}

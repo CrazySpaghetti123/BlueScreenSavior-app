@@ -1,0 +1,40 @@
+{
+  "name": "extra.co_per_core 的文字不解析：不加分、不算改動",
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      {
+        "applied_at": "2025-09-22",
+        "cpu": {
+          "pbo": true
+        },
+        "extra": {
+          "co_per_core": "-30,-30,-30,-30"
+        }
+      }
+    ]
+  },
+  "crashes": [
+    {
+      "time": "2025-09-26T10:13",
+      "code": "0x50"
+    },
+    {
+      "time": "2025-09-29T10:13",
+      "code": "0x50"
+    }
+  ],
+  "now": "2025-10-06",
+  "expect": {
+    "rules_not_hit": [
+      "crash-state-cpu-co-core-mild",
+      "crash-state-cpu-co-core-strong",
+      "crash-state-cpu-co-mild",
+      "crash-state-cpu-co-strong"
+    ],
+    "features": {
+      "crash_cpu_co_core_min": null,
+      "crash_cpu_co": null
+    }
+  }
+}

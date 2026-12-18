@@ -1,0 +1,56 @@
+{
+  "name": "使用者補登：和 dump 相同代碼、同一天：不計入並指出是哪一次",
+  "crashes": [
+    {
+      "time": "2025-09-26T21:47",
+      "code": "0x50",
+      "dump": "092625-3111-01.dmp",
+      "params": [
+        "0x1",
+        "0x2",
+        "0x3",
+        "0x4"
+      ]
+    }
+  ],
+  "live": true,
+  "events": [
+    {
+      "time": "2025-09-26T21:47",
+      "code": "0x50",
+      "dump": "092625-3111-01.dmp",
+      "params": [
+        "0x1",
+        "0x2",
+        "0x3",
+        "0x4"
+      ]
+    }
+  ],
+  "user_crashes": [
+    {
+      "time": "2025-09-26",
+      "code": "0x50",
+      "source": "photo"
+    }
+  ],
+  "expect": {
+    "features": {
+      "crash_count": 1
+    },
+    "user_crash_status": [
+      "duplicate"
+    ],
+    "report": {
+      "html_contains": [
+        "未計入",
+        "同一次",
+        "2025-09-26 21:47 的 0x50"
+      ],
+      "html_not_contains": [
+        "次使用者補登"
+      ]
+    }
+  },
+  "now": "2025-11-22T12:13"
+}

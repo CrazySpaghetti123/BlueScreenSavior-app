@@ -1,0 +1,21 @@
+{
+  "name": "設定邊界：只記到日期的快照從當天 00:00 起算；一邊不知道的欄位不算改動（記錄欄位完全相同的快照會合成同一組，所以這裡另外改了 freq）",
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      { "applied_at": "2025-09-22", "ram": { "freq": 3200 } },
+      { "applied_at": "2025-10-01", "ram": { "freq": 3466, "trfc": 560 } }
+    ]
+  },
+  "crashes": [ { "time": "2025-10-01T08:13", "code": "0x50" }, { "time": "2025-10-03T10:13", "code": "0x50" } ],
+  "now": "2025-10-04",
+  "expect": {
+    "rules_hit": ["settings-ram-onset"],
+    "rules_not_hit": ["settings-multi-onset"],
+    "features": {
+      "latest_crash_count": 2, "prev_crash_count": 0, "onset_quiet_days": 9,
+      "onset_ram_changed": true, "onset_change_count": 1, "onset_ram_direction": "aggressive",
+      "onset_diff": "freq 3200→3466"
+    }
+  }
+}

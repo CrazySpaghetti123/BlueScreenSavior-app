@@ -1,0 +1,18 @@
+{
+  "name": "設定：同時改 RAM 和 CPU 後開始當機（無法分辨）",
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      { "applied_at": "2025-09-22", "ram": { "freq": 3200 }, "cpu": { "co_all_core": 0 } },
+      { "applied_at": "2025-10-01", "ram": { "freq": 3600 }, "cpu": { "co_all_core": -25 } }
+    ]
+  },
+  "crashes": [ { "time": "2025-10-03T20:13", "code": "0x50" } ],
+  "now": "2025-10-04",
+  "expect": { "_note_crash_state": "Q1 版本 A：期間 CO -25 加 crash-state-cpu-co-strong，multi-onset 已給 +15，只補差額 5（CPU 15 → 20）", "scores": { "cpu_instability": 20 }, "effective": { "crash-state-cpu-co-strong": 5 },
+    "min_level": "low",
+    "rules_hit": ["settings-multi-onset"],
+    "rules_not_hit": ["settings-ram-onset", "settings-cpu-onset"],
+    "features": { "onset_change_count": 2, "onset_ram_changed": true, "onset_cpu_changed": true }
+  }
+}

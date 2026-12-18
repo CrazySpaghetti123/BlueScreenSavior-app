@@ -1,0 +1,59 @@
+{
+  "name": "當機期間設定：settings-cpu-onset 已給 CPU +40 → crash-state 群組只補差額，實際貢獻 0，報告不列這兩條證據",
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      {
+        "applied_at": "2025-08-23",
+        "cpu": {
+          "pbo": true,
+          "boost_override": 0,
+          "co_all_core": 0
+        }
+      },
+      {
+        "applied_at": "2025-09-22",
+        "cpu": {
+          "pbo": true,
+          "boost_override": 100,
+          "co_all_core": -30
+        }
+      }
+    ]
+  },
+  "crashes": [
+    {
+      "time": "2025-09-26T10:13",
+      "code": "0x50"
+    },
+    {
+      "time": "2025-09-29T10:13",
+      "code": "0x50"
+    }
+  ],
+  "now": "2025-10-06",
+  "expect": {
+    "scores": {
+      "cpu_instability": 40
+    },
+    "rules_hit": [
+      "settings-cpu-onset",
+      "crash-state-cpu-boost",
+      "crash-state-cpu-co-strong"
+    ],
+    "effective": {
+      "crash-state-cpu-boost": 0,
+      "crash-state-cpu-co-strong": 0
+    },
+    "report": {
+      "text_not_contains": [
+        "Boost Override 為 +100 MHz",
+        "Curve Optimizer 全核為 -30"
+      ],
+      "html_not_contains": [
+        "Boost Override 為 +100 MHz",
+        "Curve Optimizer 全核為 -30"
+      ]
+    }
+  }
+}

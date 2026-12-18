@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "snapshots": [
+    {
+      "applied_at": "2026-10-01",
+      "label": "base",
+      "ram": { "profile": "manual", "freq": 3466, "tcl": 18 },
+      "cpu": { "pbo": true, "pbo_limits": "motherboard", "boost_override": 100, "co_all_core": -15, "vsoc": 1.10 },
+      "gpu": { "oc": true, "core_offset": 100 }
+    }
+  ]
+}

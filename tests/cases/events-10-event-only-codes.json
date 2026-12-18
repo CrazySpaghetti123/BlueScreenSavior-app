@@ -1,0 +1,51 @@
+{
+  "name": "事件紀錄：僅事件紀錄的當機只有錯誤代碼，0x124 能命中 whea-124，位元翻轉與出錯模組特徵沒有值",
+  "crashes": [
+    {
+      "time": "2025-10-10T12:23",
+      "code": "0x0A",
+      "dump": "a.dmp"
+    }
+  ],
+  "events": [
+    {
+      "time": "2025-09-07T10:52",
+      "code": "0x50",
+      "dump": "gone1.dmp",
+      "params": [
+        "0xfffff903b71c2d3f",
+        "0x10",
+        "0xfffff903b71c2d3f",
+        "0x2"
+      ]
+    },
+    {
+      "time": "2025-09-09T13:32",
+      "code": "0x124",
+      "dump": "gone2.dmp"
+    },
+    {
+      "time": "2025-10-10T12:24",
+      "code": "0x0A",
+      "dump": "a.dmp"
+    }
+  ],
+  "expect": {
+    "rules_hit": [
+      "whea-124"
+    ],
+    "rules_not_hit": [
+      "bitflip-addr",
+      "irql-in-os"
+    ],
+    "features": {
+      "code": "0x50",
+      "bitflip": null,
+      "fault_module": null,
+      "fault_module_is_os": null,
+      "crash_count": 3,
+      "event_only_count": 2,
+      "dump_count": 1
+    }
+  }
+}

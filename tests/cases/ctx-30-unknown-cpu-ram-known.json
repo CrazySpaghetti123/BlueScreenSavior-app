@@ -1,0 +1,45 @@
+{
+  "name": "快照脈絡：重置後只記錄記憶體：CPU 不算保守",
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      {
+        "applied_at": "2025-09-22",
+        "cpu": {
+          "pbo": true,
+          "co_all_core": -20
+        },
+        "ram": {
+          "freq": 3466
+        }
+      },
+      {
+        "applied_at": "2025-10-06",
+        "event": "bios_update_reset",
+        "ram": {
+          "freq": 3200
+        }
+      }
+    ]
+  },
+  "crashes": [
+    {
+      "time": "2025-09-26T10:13",
+      "code": "0x50"
+    }
+  ],
+  "now": "2025-10-21",
+  "expect": {
+    "rules_hit": [
+      "settings-ram-fixed"
+    ],
+    "rules_not_hit": [
+      "settings-cpu-fixed"
+    ],
+    "features": {
+      "latest_cpu_changed": false,
+      "latest_cpu_direction": "none",
+      "latest_ram_direction": "conservative"
+    }
+  }
+}

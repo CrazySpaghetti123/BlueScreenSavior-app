@@ -1,0 +1,14 @@
+Microsoft Edge WebView2 SDK (NuGet package Microsoft.Web.WebView2) 1.0.4370.26
+Source:  https://api.nuget.org/v3-flatcontainer/microsoft.web.webview2/1.0.4370.26/microsoft.web.webview2.1.0.4370.26.nupkg
+         (package SHA-256 1c0dacac84b70109b3fd42f90c53a0ba942abc3a87590d7a4e0ccd86e4a06cf4)
+License: BSD-style, see LICENSE.txt (redistribution of the loader DLL requires shipping this notice); NOTICE.txt from the same package
+
+Files taken from the package, unmodified:
+  include/WebView2.h            <- build/native/include/WebView2.h
+                                   SHA-256 4e47763725f507235e8a12f35b9f41d7e348586153414c39fc1e9108875c181f
+  x64/WebView2Loader.dll        <- build/native/x64/WebView2Loader.dll (Authenticode: Microsoft Corporation, valid)
+                                   SHA-256 37996d81f0f3a13e93549f74f722fce25d70b00e93e4a470c34b75d7231bfd1d
+
+Why the DLL and not WebView2LoaderStatic.lib: the static library is MSVC-only; MinGW ld cannot link it
+(checked in phase 0, see openspec add-desktop-app phase0-results.md).
+build.bat copies WebView2Loader.dll next to BlueScreenSavior.exe; ship it together with LICENSE.txt.

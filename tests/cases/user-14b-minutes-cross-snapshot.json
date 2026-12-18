@@ -1,0 +1,71 @@
+{
+  "name": "使用者補登：寫到分鐘而前後 30 分鐘內換過設定：不歸給任何期間",
+  "crashes": [
+    {
+      "time": "2025-10-11T21:47",
+      "code": "0x50",
+      "dump": "101125-3111-01.dmp",
+      "params": [
+        "0x1",
+        "0x2",
+        "0x3",
+        "0x4"
+      ]
+    }
+  ],
+  "live": true,
+  "events": [
+    {
+      "time": "2025-10-11T21:47",
+      "code": "0x50",
+      "dump": "101125-3111-01.dmp",
+      "params": [
+        "0x1",
+        "0x2",
+        "0x3",
+        "0x4"
+      ]
+    }
+  ],
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      {
+        "applied_at": "2025-08-23",
+        "ram": {
+          "freq": 3200,
+          "tcl": 18
+        }
+      },
+      {
+        "applied_at": "2025-09-26T18:13",
+        "ram": {
+          "freq": 3466,
+          "tcl": 18
+        }
+      }
+    ]
+  },
+  "user_crashes": [
+    {
+      "time": "2025-09-26T18:43",
+      "code": "0x124",
+      "source": "photo"
+    }
+  ],
+  "expect": {
+    "features": {
+      "uncounted_crash_count": 1,
+      "latest_crash_count": 1
+    },
+    "report": {
+      "html_contains": [
+        "前後 30 分鐘內有設定 #2"
+      ],
+      "html_not_contains": [
+        "當天剛好有設定"
+      ]
+    }
+  },
+  "now": "2025-11-22T12:13"
+}

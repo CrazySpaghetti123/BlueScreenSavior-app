@@ -1,0 +1,18 @@
+{
+  "name": "設定：CO 已調保守仍出現 0x101（CPU 扣分）",
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      { "applied_at": "2025-09-22", "cpu": { "co_all_core": -30 } },
+      { "applied_at": "2025-10-01", "cpu": { "co_all_core": -10 } }
+    ]
+  },
+  "crashes": [ { "time": "2025-09-26T10:13", "code": "0x101" }, { "time": "2025-10-03T10:13", "code": "0x101" } ],
+  "now": "2025-10-06",
+  "expect": { "_note_crash_state": "Q1 版本 A：#1 期間 CO -30（PBO 未知照算）加 crash-state-cpu-co-strong +10（CPU 20 → 30）", "scores": { "cpu_instability": 30 }, "effective": { "crash-state-cpu-co-strong": 10 },
+    "top_cause": "cpu_instability",
+    "min_level": "low",
+    "rules_hit": ["settings-cpu-still", "clock-watchdog-101"],
+    "rules_not_hit": ["settings-cpu-fixed"]
+  }
+}

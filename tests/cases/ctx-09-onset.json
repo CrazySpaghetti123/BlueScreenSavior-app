@@ -1,0 +1,45 @@
+{
+  "name": "快照脈絡：窗口外才第一次當機：onset 照常命中，日期只寫月份",
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      {
+        "applied_at": "2025-08-01",
+        "ram": {
+          "freq": 3200
+        }
+      },
+      {
+        "applied_at": "2025-09-01",
+        "date_precision": "month",
+        "ram": {
+          "freq": 3466
+        }
+      }
+    ]
+  },
+  "crashes": [
+    {
+      "time": "2025-10-05T10:00",
+      "code": "0x50"
+    }
+  ],
+  "now": "2025-10-11",
+  "expect": {
+    "rules_hit": [
+      "settings-ram-onset"
+    ],
+    "features": {
+      "onset_quiet_days": 31,
+      "onset_date": "2025-09（確切日期不確定）"
+    },
+    "report": {
+      "html_contains": [
+        "2025-09（確切日期不確定） 只改了記憶體設定"
+      ],
+      "html_not_contains": [
+        "2025-09-01"
+      ]
+    }
+  }
+}

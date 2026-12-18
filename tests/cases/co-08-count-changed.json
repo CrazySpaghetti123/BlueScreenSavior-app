@@ -1,0 +1,60 @@
+{
+  "name": "核心數不同，同時 Boost 100→0 → 方向不明，不可觸發 fixed",
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      {
+        "applied_at": "2025-09-22",
+        "cpu": {
+          "pbo": true,
+          "boost_override": 100,
+          "co_per_core": [
+            -30,
+            -30,
+            -30,
+            -30,
+            -30,
+            -30
+          ]
+        }
+      },
+      {
+        "applied_at": "2025-10-11",
+        "cpu": {
+          "pbo": true,
+          "boost_override": 0,
+          "co_per_core": [
+            -20,
+            -20,
+            -20,
+            -20,
+            -20,
+            -20,
+            -20,
+            -20
+          ]
+        }
+      }
+    ]
+  },
+  "crashes": [
+    {
+      "time": "2025-09-26T10:13",
+      "code": "0x50"
+    },
+    {
+      "time": "2025-09-29T10:13",
+      "code": "0x50"
+    }
+  ],
+  "now": "2025-10-27",
+  "expect": {
+    "rules_not_hit": [
+      "settings-cpu-fixed"
+    ],
+    "features": {
+      "latest_cpu_direction": "unknown",
+      "latest_diff": "boost_override 100→0、co_per_core 6 核最低 -30→8 核最低 -20（核心數不同，無法逐核比較）"
+    }
+  }
+}

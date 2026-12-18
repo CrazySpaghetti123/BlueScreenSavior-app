@@ -1,0 +1,23 @@
+{
+  "name": "設定：CO 調保守後沒再當機；第一個期間就當機所以沒有 onset",
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      { "applied_at": "2025-09-22", "cpu": { "pbo": true, "co_all_core": -30 } },
+      { "applied_at": "2025-10-11", "cpu": { "pbo": true, "co_all_core": -15 } }
+    ]
+  },
+  "crashes": [ { "time": "2025-09-26T10:13", "code": "0x101" }, { "time": "2025-10-03T10:13", "code": "0x101" } ],
+  "now": "2025-10-27",
+  "expect": {
+    "top_cause": "cpu_instability",
+    "min_level": "high",
+    "rules_hit": ["settings-cpu-fixed"],
+    "scores": { "cpu_instability": 80, "memory_instability": -30 },
+    "rules_not_hit": ["settings-cpu-onset", "settings-cpu-still"],
+    "features": {
+      "onset_quiet_days": null, "onset_change_count": null, "onset_cpu_direction": null,
+      "latest_crash_count": 0, "latest_days": 16, "prev_crash_count": 2, "latest_cpu_direction": "conservative"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "name": "新欄位：手動倍頻 auto→47.5 之後才開始當機，CPU 方向為激進，settings-cpu-onset 觸發（前一筆沒記 vcore，vcore 不算改動）",
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      {
+        "applied_at": "2025-08-23",
+        "cpu": {
+          "ratio": "auto",
+          "pbo": false
+        }
+      },
+      {
+        "applied_at": "2025-09-22",
+        "cpu": {
+          "ratio": 47.5,
+          "vcore": 1.3,
+          "pbo": false
+        }
+      }
+    ]
+  },
+  "crashes": [
+    {
+      "time": "2025-09-24T10:13",
+      "code": "0x0A"
+    },
+    {
+      "time": "2025-09-26T10:13",
+      "code": "0x124"
+    }
+  ],
+  "now": "2025-09-27",
+  "expect": {
+    "rules_hit": [
+      "settings-cpu-onset"
+    ],
+    "features": {
+      "onset_cpu_direction": "aggressive",
+      "onset_change_count": 1,
+      "onset_diff": "ratio auto→47.50"
+    }
+  }
+}

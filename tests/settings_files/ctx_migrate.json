@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "snapshots": [
+    {
+      "applied_at": "2026-09-01",
+      "note": "BIOS update cleared everything, exact date unknown (KEEP)",
+      "extra": {
+        "pbo_limits": "Motherboard"
+      }
+    }
+  ]
+}

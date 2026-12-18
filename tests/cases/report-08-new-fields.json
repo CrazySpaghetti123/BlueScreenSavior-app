@@ -1,0 +1,71 @@
+{
+  "name": "報告：新欄位出現在 HTML 與貼文版的設定數值；只記「有超頻」的 GPU 顯示數值未記錄；貼文版不含備註",
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      {
+        "applied_at": "2025-08-23",
+        "label": "SECRET-LABEL",
+        "ram": {
+          "profile": "manual",
+          "freq": 3466
+        },
+        "cpu": {
+          "ratio": "auto",
+          "pbo": true,
+          "pbo_limits": "motherboard",
+          "boost_override": 100
+        },
+        "gpu": {
+          "oc": true
+        },
+        "note": "SECRET-NOTE PBO Limits=Motherboard"
+      },
+      {
+        "applied_at": "2025-10-15T12:13",
+        "ram": {
+          "profile": "manual",
+          "freq": 3466
+        },
+        "cpu": {
+          "ratio": "auto",
+          "pbo": false,
+          "pbo_limits": "auto",
+          "boost_override": 0
+        }
+      }
+    ]
+  },
+  "crashes": [
+    {
+      "time": "2025-10-10T12:23",
+      "code": "0x50"
+    },
+    {
+      "time": "2025-10-14T00:35",
+      "code": "0x0A"
+    }
+  ],
+  "now": "2025-12-05T12:13",
+  "expect": { "_note_crash_state": "Q1 版本 A：#1 期間 gpu.oc 為 on 加 GPU +5；boost +100 已由 settings-cpu-fixed 計分，實際貢獻 0", "scores": { "gpu_instability": 5, "cpu_instability": 40 }, "effective": { "crash-state-gpu-oc": 5, "crash-state-cpu-boost": 0 },
+    "report": {
+      "html_contains": [
+        "pbo_limits motherboard",
+        "boost_override 100",
+        "GPU：有超頻（數值未記錄）",
+        "profile manual",
+        "ratio auto",
+        "pbo_limits motherboard→auto、boost_override 100→0"
+      ],
+      "text_contains": [
+        "pbo_limits motherboard",
+        "boost_override 100",
+        "GPU：有超頻（數值未記錄）"
+      ],
+      "text_not_contains": [
+        "SECRET-LABEL",
+        "SECRET-NOTE"
+      ]
+    }
+  }
+}

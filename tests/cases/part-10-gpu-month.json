@@ -1,0 +1,101 @@
+{
+  "name": "各自的最後一次改動：之後的顯示卡快照只記到月份，該月的當機一定在 CPU 改動之後",
+  "crashes": [
+    {
+      "time": "2025-09-05T10:00",
+      "code": "0x50",
+      "dump": "c0.dmp",
+      "params": [
+        "0x1",
+        "0x0",
+        "0x2",
+        "0x0"
+      ]
+    },
+    {
+      "time": "2025-09-10T10:00",
+      "code": "0x50",
+      "dump": "c1.dmp",
+      "params": [
+        "0x1",
+        "0x0",
+        "0x2",
+        "0x0"
+      ]
+    },
+    {
+      "time": "2025-11-05T10:00",
+      "code": "0x50",
+      "dump": "c0.dmp",
+      "params": [
+        "0x1",
+        "0x0",
+        "0x2",
+        "0x0"
+      ]
+    }
+  ],
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      {
+        "applied_at": "2025-09-01",
+        "ram": {
+          "freq": 3466
+        },
+        "cpu": {
+          "pbo": true,
+          "co_all_core": -30
+        },
+        "gpu": {
+          "oc": true,
+          "core_offset": 180
+        }
+      },
+      {
+        "applied_at": "2025-10-01",
+        "ram": {
+          "freq": 3466
+        },
+        "cpu": {
+          "pbo": true,
+          "co_all_core": 0
+        },
+        "gpu": {
+          "oc": true,
+          "core_offset": 180
+        }
+      },
+      {
+        "applied_at": "2025-11-01",
+        "date_precision": "month",
+        "ram": {
+          "freq": 3466
+        },
+        "cpu": {
+          "pbo": true,
+          "co_all_core": 0
+        },
+        "gpu": {
+          "oc": true,
+          "core_offset": 0
+        }
+      }
+    ]
+  },
+  "now": "2025-12-20",
+  "expect": {
+    "rules_hit": [
+      "settings-cpu-still"
+    ],
+    "rules_not_hit": [
+      "settings-cpu-fixed",
+      "settings-ram-fixed"
+    ],
+    "features": {
+      "cpu_last_crash_count": 1,
+      "latest_crash_count": 0,
+      "uncounted_crash_count": 1
+    }
+  }
+}

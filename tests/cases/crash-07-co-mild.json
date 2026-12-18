@@ -1,0 +1,52 @@
+{
+  "name": "當機期間設定：CO -15 屬於 mild 段 → CPU +5，strong 不命中；PBO Limits motherboard 只附註不加分",
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      {
+        "applied_at": "2025-09-22",
+        "cpu": {
+          "pbo": true,
+          "pbo_limits": "motherboard",
+          "co_all_core": -15
+        }
+      }
+    ]
+  },
+  "crashes": [
+    {
+      "time": "2025-09-26T10:13",
+      "code": "0x50"
+    },
+    {
+      "time": "2025-09-29T10:13",
+      "code": "0x50"
+    }
+  ],
+  "now": "2025-10-06",
+  "expect": {
+    "scores": {
+      "cpu_instability": 5
+    },
+    "rules_hit": [
+      "crash-state-cpu-co-mild"
+    ],
+    "rules_not_hit": [
+      "crash-state-cpu-co-strong",
+      "crash-state-cpu-boost"
+    ],
+    "effective": {
+      "crash-state-cpu-co-mild": 5
+    },
+    "features": {
+      "crash_cpu_co": -15,
+      "crash_cpu_co_at": "#1，2025-09-22 起，2 次當機；同期 PBO Limits：motherboard",
+      "crash_cpu_boost": null
+    },
+    "report": {
+      "html_contains": [
+        "當機期間（#1，2025-09-22 起，2 次當機；同期 PBO Limits：motherboard）的 Curve Optimizer 全核為 -15，屬於較激進的降壓"
+      ]
+    }
+  }
+}

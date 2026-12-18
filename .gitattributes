@@ -1,0 +1,5 @@
+# settings add / migrate test fixtures are compared byte-for-byte with program output (LF)
+tests/settings_files/*.json -text
+# cmd can miss labels in LF batch files ("cannot find the batch label")
+*.bat text eol=crlf
+*.ico binary

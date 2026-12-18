@@ -1,0 +1,5 @@
+{
+  "name": "構造特徵：0x101 CLOCK_WATCHDOG_TIMEOUT",
+  "features": { "code": 257 },
+  "expect": { "top_cause": "cpu_instability", "min_level": "medium", "rules_hit": ["clock-watchdog-101"] }
+}

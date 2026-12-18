@@ -1,0 +1,50 @@
+{
+  "name": "錯誤報告：報告資料夾不在本機的 WER 資料夾（網路路徑），不存取，只採用檔名日期",
+  "live": true,
+  "coverage_from": "2025-07-11",
+  "events": [
+    {
+      "time": "2025-09-07T10:52",
+      "code": "0x50",
+      "dump": "090725-9111-01.dmp",
+      "params": [
+        "0x1",
+        "0x0",
+        "0x2",
+        "0x0"
+      ]
+    }
+  ],
+  "system_events": [
+    {
+      "time": "2025-12-07T20:13",
+      "kind": "wer_bluescreen",
+      "code": "0x1E",
+      "dump": "061925-10607-01.dmp",
+      "params": [
+        "0xffffffffc0000005",
+        "0x0",
+        "0x8",
+        "0x0"
+      ],
+      "folder_time": "2025-06-19T12:05",
+      "store": "\\\\server\\share\\WER\\x"
+    }
+  ],
+  "now": "2025-12-05T12:13",
+  "expect": {
+    "features": {
+      "crash_count": 2
+    },
+    "report": {
+      "html_contains": [
+        "只知道日期"
+      ],
+      "html_not_contains": [
+        "2025-06-19 12:05",
+        "server",
+        "someone"
+      ]
+    }
+  }
+}

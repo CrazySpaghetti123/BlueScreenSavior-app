@@ -1,0 +1,60 @@
+{
+  "name": "錯誤報告：去識別化報告不含路徑、電腦名稱與報告編號",
+  "live": true,
+  "coverage_from": "2025-07-11",
+  "events": [
+    {
+      "time": "2025-09-07T10:52",
+      "code": "0x50",
+      "dump": "090725-9111-01.dmp",
+      "params": [
+        "0x1",
+        "0x0",
+        "0x2",
+        "0x0"
+      ]
+    }
+  ],
+  "system_events": [
+    {
+      "time": "2025-12-07T20:13",
+      "kind": "wer_bluescreen",
+      "xml": "<Event><System><TimeCreated SystemTime='2025-12-07T12:13:00.0Z'/><Computer>MY-PC</Computer></System><EventData><Data Name='Bucket'>x</Data><Data Name='BucketType'>0</Data><Data Name='EventName'>BlueScreen</Data><Data Name='Response'>無法使用</Data><Data Name='CabId'>0</Data><Data Name='P1'>1e</Data><Data Name='P2'>ffffffffc0000005</Data><Data Name='P3'>0</Data><Data Name='P4'>8</Data><Data Name='P5'>0</Data><Data Name='P6'>10_0_26300</Data><Data Name='P7'/><Data Name='P8'/><Data Name='P9'/><Data Name='P10'/><Data Name='AttachedFiles'>\n\\\\?\\C:\\Windows\\Temp\\WER-1-0.sysdata.xml\n\\\\?\\C:\\Windows\\Minidump\\061925-10607-01.dmp</Data><Data Name='StorePath'>\\\\?\\C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportQueue\\Kernel_1e_secret</Data><Data Name='AnalysisSymbol'/><Data Name='Rechecking'>0</Data><Data Name='ReportId'>11111111-2222-3333-4444-555555555555</Data><Data Name='ReportStatus'>4</Data></EventData></Event>",
+      "repeat": 208,
+      "folder_time": "2025-06-19T12:05"
+    }
+  ],
+  "now": "2025-12-05T12:13",
+  "expect": {
+    "features": {
+      "crash_count": 2
+    },
+    "report": {
+      "anonymize": true,
+      "html_contains": [
+        "僅錯誤報告"
+      ],
+      "html_not_contains": [
+        "ProgramData",
+        "ReportQueue",
+        "secret",
+        "MY-PC",
+        "11111111-2222",
+        "C:\\Windows\\Minidump",
+        "無法使用"
+      ],
+      "text_contains": [
+        "僅錯誤報告"
+      ],
+      "text_not_contains": [
+        "ProgramData",
+        "ReportQueue",
+        "secret",
+        "MY-PC",
+        "11111111-2222",
+        "C:\\Windows\\Minidump",
+        "無法使用"
+      ]
+    }
+  }
+}

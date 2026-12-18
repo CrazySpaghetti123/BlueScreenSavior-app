@@ -1,0 +1,43 @@
+{
+  "name": "快照脈絡：明確寫 day 和省略時相同",
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      {
+        "applied_at": "2025-09-22",
+        "ram": {
+          "freq": 3200
+        }
+      },
+      {
+        "applied_at": "2025-10-06T21:43",
+        "ram": {
+          "freq": 3466
+        },
+        "date_precision": "day"
+      }
+    ]
+  },
+  "crashes": [
+    {
+      "time": "2025-10-11T10:13",
+      "code": "0x50"
+    }
+  ],
+  "now": "2025-10-13",
+  "expect": {
+    "rules_hit": [
+      "settings-ram-onset"
+    ],
+    "features": {
+      "onset_date": "2025-10-06",
+      "onset_quiet_days": 14,
+      "uncounted_crash_count": 0
+    },
+    "report": {
+      "html_contains": [
+        "2025-10-06 21:43"
+      ]
+    }
+  }
+}

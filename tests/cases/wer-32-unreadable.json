@@ -1,0 +1,175 @@
+{
+  "name": "錯誤報告：讀不到錯誤報告時照常診斷，只多一行提醒",
+  "live": true,
+  "coverage_from": "2025-07-11",
+  "events": [
+    {
+      "time": "2025-09-07T10:52",
+      "code": "0x50",
+      "dump": "090725-9111-01.dmp",
+      "params": [
+        "0x1",
+        "0x0",
+        "0x2",
+        "0x0"
+      ]
+    },
+    {
+      "time": "2025-09-09T13:32",
+      "code": "0x50",
+      "dump": "090925-9359-01.dmp",
+      "params": [
+        "0x2",
+        "0x0",
+        "0x2",
+        "0x0"
+      ]
+    },
+    {
+      "time": "2025-09-11T15:05",
+      "code": "0x50",
+      "dump": "091125-9359-01.dmp",
+      "params": [
+        "0x3",
+        "0x0",
+        "0x2",
+        "0x0"
+      ]
+    },
+    {
+      "time": "2025-10-10T12:23",
+      "code": "0x50",
+      "dump": "101025-8479-01.dmp",
+      "params": [
+        "0x4",
+        "0x0",
+        "0x2",
+        "0x0"
+      ]
+    },
+    {
+      "time": "2025-10-11T17:57",
+      "code": "0x50",
+      "dump": "101125-10735-01.dmp",
+      "params": [
+        "0x5",
+        "0x0",
+        "0x2",
+        "0x0"
+      ]
+    },
+    {
+      "time": "2025-10-11T18:00",
+      "code": "0x50",
+      "dump": "101125-10231-01.dmp",
+      "params": [
+        "0x6",
+        "0x0",
+        "0x2",
+        "0x0"
+      ]
+    },
+    {
+      "time": "2025-10-14T00:35",
+      "code": "0x0A",
+      "dump": "101425-18359-01.dmp",
+      "params": [
+        "0x7",
+        "0x0",
+        "0x2",
+        "0x0"
+      ]
+    },
+    {
+      "time": "2025-10-15T06:13",
+      "code": "0x0A",
+      "dump": "101525-17855-01.dmp",
+      "params": [
+        "0x8",
+        "0x0",
+        "0x2",
+        "0x0"
+      ]
+    }
+  ],
+  "system_events": [],
+  "now": "2025-12-05T12:13",
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      {
+        "applied_at": "2025-08-23",
+        "ram": {
+          "freq": 3466,
+          "tcl": 18,
+          "trcd": 22,
+          "trp": 22,
+          "vdimm": 1.35
+        },
+        "cpu": {
+          "pbo": true
+        }
+      },
+      {
+        "applied_at": "2025-10-10",
+        "ram": {
+          "freq": 3466,
+          "fclk": 1733,
+          "tcl": 18,
+          "trcd": 22,
+          "trp": 22,
+          "tras": 42,
+          "vdimm": 1.35
+        },
+        "cpu": {
+          "pbo": true,
+          "co_all_core": -15,
+          "vsoc": 1.1
+        }
+      },
+      {
+        "applied_at": "2025-10-15T12:13",
+        "ram": {
+          "freq": 3466,
+          "fclk": 1733,
+          "tcl": 18,
+          "trcd": 22,
+          "trp": 22,
+          "tras": 42,
+          "vdimm": 1.35
+        },
+        "cpu": {
+          "pbo": false,
+          "co_all_core": 0,
+          "vsoc": 1.1
+        }
+      }
+    ]
+  },
+  "reports_unreadable": true,
+  "expect": {
+    "rules_hit": [
+      "settings-cpu-fixed"
+    ],
+    "rules_not_hit": [
+      "settings-cpu-onset",
+      "settings-multi-onset",
+      "settings-ram-onset"
+    ],
+    "effective": {
+      "crash-state-cpu-co-mild": 0
+    },
+    "scores": {
+      "cpu_instability": 40,
+      "memory_instability": -30
+    },
+    "features": {
+      "crash_count": 8
+    },
+    "report": {
+      "html_contains": [
+        "讀不到錯誤報告，無法確認是否有更早的藍屏"
+      ]
+    }
+  }
+}

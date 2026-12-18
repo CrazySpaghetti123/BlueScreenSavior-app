@@ -1,0 +1,90 @@
+{
+  "name": "硬體事件：3 次 WHEA 18 各和 41／6008 合併成一次硬體錯誤重開機，只加一次分，不算當機",
+  "live": true,
+  "coverage_from": "2024-12-23",
+  "events": [
+    {
+      "time": "2025-09-07T10:52",
+      "code": "0x50",
+      "dump": "a.dmp",
+      "params": [
+        "0x1",
+        "0x0",
+        "0x2",
+        "0x0"
+      ]
+    }
+  ],
+  "system_events": [
+    {
+      "time": "2025-08-04T19:53",
+      "kind": "kp41"
+    },
+    {
+      "time": "2025-08-04T19:53",
+      "kind": "e6008"
+    },
+    {
+      "time": "2025-08-04T19:53",
+      "kind": "whea18"
+    },
+    {
+      "time": "2025-08-28T03:16",
+      "kind": "kp41"
+    },
+    {
+      "time": "2025-08-28T03:16",
+      "kind": "e6008"
+    },
+    {
+      "time": "2025-08-28T03:16",
+      "kind": "whea18"
+    },
+    {
+      "time": "2025-08-28T04:40",
+      "kind": "kp41"
+    },
+    {
+      "time": "2025-08-28T04:40",
+      "kind": "e6008"
+    },
+    {
+      "time": "2025-08-28T04:40",
+      "kind": "whea18"
+    }
+  ],
+  "now": "2025-09-22",
+  "expect": {
+    "scores": {
+      "cpu_instability": 30,
+      "memory_instability": 5,
+      "thermal_power": 10
+    },
+    "rules_hit": [
+      "whea-fatal-cpu"
+    ],
+    "effective": {
+      "whea-fatal-cpu": 45
+    },
+    "features": {
+      "hw_reset_count": 3,
+      "hw_reset_latest": "2025-08-28",
+      "whea_bugcheck_count": 0,
+      "crash_count": 1
+    },
+    "report": {
+      "html_contains": [
+        "處理器硬體錯誤造成重開機（沒有藍屏紀錄",
+        "另有 3 次處理器硬體錯誤造成的重開機，沒有藍屏（最近一次 2025-08-28）",
+        "（30 分）"
+      ],
+      "html_not_contains": [
+        "不正常關機（",
+        "Kernel-Power 41"
+      ],
+      "text_contains": [
+        "處理器硬體錯誤"
+      ]
+    }
+  }
+}

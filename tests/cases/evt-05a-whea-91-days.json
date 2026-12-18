@@ -1,0 +1,46 @@
+{
+  "name": "硬體事件：早於第一次藍屏 91 天的不計分，時間軸仍列出",
+  "live": true,
+  "coverage_from": "2024-12-23",
+  "events": [
+    {
+      "time": "2025-09-07T10:13",
+      "code": "0x50",
+      "dump": "a.dmp",
+      "params": [
+        "0x1",
+        "0x0",
+        "0x2",
+        "0x0"
+      ]
+    }
+  ],
+  "system_events": [
+    {
+      "time": "2025-06-08T10:13",
+      "kind": "kp41"
+    },
+    {
+      "time": "2025-06-08T10:13",
+      "kind": "e6008"
+    },
+    {
+      "time": "2025-06-08T10:13",
+      "kind": "whea18"
+    }
+  ],
+  "now": "2025-09-22",
+  "expect": {
+    "rules_not_hit": [
+      "whea-fatal-cpu"
+    ],
+    "features": {
+      "hw_reset_count": 0
+    },
+    "report": {
+      "html_contains": [
+        "處理器硬體錯誤造成重開機（沒有藍屏紀錄"
+      ]
+    }
+  }
+}

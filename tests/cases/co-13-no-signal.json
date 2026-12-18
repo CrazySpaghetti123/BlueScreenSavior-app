@@ -1,0 +1,56 @@
+{
+  "name": "每核心全部未知、0 或正值 → 不算訊號；全部未知視為沒有記錄，不算改動",
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      {
+        "applied_at": "2025-08-23",
+        "cpu": {
+          "pbo": true,
+          "co_per_core": [
+            0,
+            10,
+            null
+          ]
+        }
+      },
+      {
+        "applied_at": "2025-09-22",
+        "cpu": {
+          "pbo": true,
+          "co_per_core": [
+            null,
+            null
+          ]
+        }
+      }
+    ]
+  },
+  "crashes": [
+    {
+      "time": "2025-08-27T10:13",
+      "code": "0x50"
+    },
+    {
+      "time": "2025-09-26T10:13",
+      "code": "0x50"
+    },
+    {
+      "time": "2025-09-29T10:13",
+      "code": "0x50"
+    }
+  ],
+  "now": "2025-10-06",
+  "expect": {
+    "rules_not_hit": [
+      "crash-state-cpu-co-core-mild",
+      "crash-state-cpu-co-core-strong",
+      "crash-state-cpu-co-mild",
+      "crash-state-cpu-co-strong"
+    ],
+    "features": {
+      "crash_cpu_co_core_min": null,
+      "latest_change_count": null
+    }
+  }
+}

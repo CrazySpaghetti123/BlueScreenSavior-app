@@ -1,0 +1,64 @@
+{
+  "name": "錯誤報告：快照前的 0x124 改變第一名，報告並列含與不含的結果",
+  "live": true,
+  "coverage_from": "2025-07-11",
+  "events": [
+    {
+      "time": "2025-09-07T10:52",
+      "code": "0x1A",
+      "dump": "090725-9111-01.dmp",
+      "params": [
+        "0x1",
+        "0x0",
+        "0x2",
+        "0x0"
+      ]
+    }
+  ],
+  "system_events": [
+    {
+      "time": "2025-12-07T20:13",
+      "kind": "wer_bluescreen",
+      "code": "0x124",
+      "dump": "061925-10607-01.dmp",
+      "params": [
+        "0x9",
+        "0x0",
+        "0x2",
+        "0x0"
+      ],
+      "folder_time": "2025-06-19T12:05"
+    }
+  ],
+  "now": "2025-12-05T12:13",
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      {
+        "applied_at": "2025-08-23",
+        "cpu": {
+          "pbo": true,
+          "co_all_core": -30
+        }
+      }
+    ]
+  },
+  "expect": {
+    "top_cause": "cpu_instability",
+    "scores": {
+      "cpu_instability": 50,
+      "memory_instability": 40,
+      "thermal_power": 10
+    },
+    "report": {
+      "html_contains": [
+        "含與不含錯誤報告的對照",
+        "<th class=\"nw\">不含</th><td>1. 記憶體不穩定"
+      ],
+      "text_contains": [
+        "【含與不含錯誤報告的對照】",
+        "不含："
+      ]
+    }
+  }
+}

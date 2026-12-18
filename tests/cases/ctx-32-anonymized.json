@@ -1,0 +1,59 @@
+{
+  "name": "快照脈絡：去識別化保留日期精度與事件，移除自由文字",
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      {
+        "applied_at": "2025-09-01",
+        "date_precision": "month",
+        "event": "bios_update_reset",
+        "label": "SECRET-LABEL",
+        "note": "SECRET-NOTE",
+        "bios_version": "FId",
+        "extra": {
+          "k": "SECRET-EXTRA"
+        },
+        "cpu": {
+          "pbo": true,
+          "co_all_core": -20
+        }
+      }
+    ]
+  },
+  "crashes": [
+    {
+      "time": "2025-09-20T10:00",
+      "code": "0x50"
+    },
+    {
+      "time": "2025-10-05T10:00",
+      "code": "0x50"
+    }
+  ],
+  "now": "2025-10-11",
+  "expect": {
+    "report": {
+      "anonymize": true,
+      "html_contains": [
+        "2025-09（確切日期不確定）",
+        "事件：BIOS 更新重置",
+        "另有 1 次未計入"
+      ],
+      "text_contains": [
+        "2025-09（確切日期不確定）",
+        "事件：BIOS 更新重置",
+        "另有 1 次未計入"
+      ],
+      "html_not_contains": [
+        "2025-09-01",
+        "SECRET",
+        "FId"
+      ],
+      "text_not_contains": [
+        "2025-09-01",
+        "SECRET",
+        "FId"
+      ]
+    }
+  }
+}

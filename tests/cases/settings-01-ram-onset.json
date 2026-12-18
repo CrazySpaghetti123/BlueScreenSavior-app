@@ -1,0 +1,30 @@
+{
+  "name": "設定：只改 RAM 後開始當機（onset 特徵計算）",
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      { "applied_at": "2025-09-22", "label": "XMP 3200", "ram": { "freq": 3200, "tcl": 16, "vdimm": 1.35 } },
+      { "applied_at": "2025-10-06", "label": "RAM 3466", "ram": { "freq": 3466, "tcl": 18, "vdimm": 1.40 } }
+    ]
+  },
+  "crashes": [
+    { "time": "2025-10-10T10:13", "code": "0x50" },
+    { "time": "2025-10-11T11:13", "code": "0x50" },
+    { "time": "2025-10-12T12:13", "code": "0x0A" }
+  ],
+  "now": "2025-10-13",
+  "expect": {
+    "top_cause": "memory_instability",
+    "min_level": "medium",
+    "rules_hit": ["settings-ram-onset"],
+    "scores": { "memory_instability": 40, "cpu_instability": -20 },
+    "rules_not_hit": ["settings-cpu-onset", "settings-multi-onset", "settings-ram-fixed", "settings-ram-still"],
+    "features": {
+      "settings_count": 2, "unmatched_crash_count": 0,
+      "onset_quiet_days": 14, "onset_ram_changed": true, "onset_cpu_changed": false, "onset_gpu_changed": false,
+      "onset_change_count": 1, "onset_ram_direction": "aggressive", "onset_cpu_direction": "none",
+      "onset_date": "2025-10-06", "onset_diff": "freq 3200→3466、tcl 16→18、vdimm 1.35→1.40",
+      "latest_crash_count": 3, "latest_days": 7, "prev_crash_count": 0
+    }
+  }
+}

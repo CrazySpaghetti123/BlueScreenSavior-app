@@ -1,0 +1,43 @@
+{
+  "name": "快照脈絡：窗口邊界：只有該月 1 日 00:00 到月底 23:59 未計入",
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      {
+        "applied_at": "2025-09-01",
+        "date_precision": "month",
+        "cpu": {
+          "pbo": true,
+          "boost_override": 100
+        }
+      }
+    ]
+  },
+  "crashes": [
+    {
+      "time": "2025-08-31T23:59",
+      "code": "0x50"
+    },
+    {
+      "time": "2025-09-01T00:00",
+      "code": "0x50"
+    },
+    {
+      "time": "2025-09-30T23:59",
+      "code": "0x50"
+    },
+    {
+      "time": "2025-10-01T00:00",
+      "code": "0x50"
+    }
+  ],
+  "now": "2025-10-11",
+  "expect": {
+    "features": {
+      "uncounted_crash_count": 2,
+      "unmatched_crash_count": 1,
+      "latest_crash_count": 1,
+      "crash_count": 4
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "name": "事件紀錄：涵蓋起點晚於平靜期起點（已知不完整），onset 沒有值",
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      {
+        "applied_at": "2025-09-22",
+        "ram": {
+          "freq": 3200,
+          "tcl": 16
+        }
+      },
+      {
+        "applied_at": "2025-10-06",
+        "ram": {
+          "freq": 3466,
+          "tcl": 18
+        }
+      }
+    ]
+  },
+  "crashes": [
+    {
+      "time": "2025-10-10T10:13",
+      "code": "0x50",
+      "dump": "x1.dmp"
+    },
+    {
+      "time": "2025-10-11T11:13",
+      "code": "0x0A",
+      "dump": "x2.dmp"
+    },
+    {
+      "time": "2025-10-12T12:13",
+      "code": "0x0A",
+      "dump": "x3.dmp"
+    }
+  ],
+  "events": [
+    {
+      "time": "2025-10-10T10:18",
+      "code": "0x50",
+      "dump": "x1.dmp"
+    },
+    {
+      "time": "2025-10-11T11:18",
+      "code": "0x0A",
+      "dump": "x2.dmp"
+    },
+    {
+      "time": "2025-10-12T12:18",
+      "code": "0x0A",
+      "dump": "x3.dmp"
+    }
+  ],
+  "coverage_from": "2025-09-26",
+  "now": "2025-10-13",
+  "expect": {
+    "rules_not_hit": [
+      "settings-ram-onset"
+    ],
+    "features": {
+      "onset_quiet_days": null,
+      "onset_diff": null,
+      "latest_crash_count": 3
+    }
+  }
+}

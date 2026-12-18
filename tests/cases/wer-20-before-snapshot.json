@@ -1,0 +1,313 @@
+{
+  "name": "錯誤報告：多 1 次快照前的 0x1E：只影響總數與代碼種類",
+  "live": true,
+  "coverage_from": "2025-07-11",
+  "events": [
+    {
+      "time": "2025-09-07T10:52",
+      "code": "0x50",
+      "dump": "090725-9111-01.dmp",
+      "params": [
+        "0x1",
+        "0x0",
+        "0x2",
+        "0x0"
+      ]
+    },
+    {
+      "time": "2025-09-09T13:32",
+      "code": "0x50",
+      "dump": "090925-9359-01.dmp",
+      "params": [
+        "0x2",
+        "0x0",
+        "0x2",
+        "0x0"
+      ]
+    },
+    {
+      "time": "2025-09-11T15:05",
+      "code": "0x50",
+      "dump": "091125-9359-01.dmp",
+      "params": [
+        "0x3",
+        "0x0",
+        "0x2",
+        "0x0"
+      ]
+    },
+    {
+      "time": "2025-10-10T12:23",
+      "code": "0x50",
+      "dump": "101025-8479-01.dmp",
+      "params": [
+        "0x4",
+        "0x0",
+        "0x2",
+        "0x0"
+      ]
+    },
+    {
+      "time": "2025-10-11T17:57",
+      "code": "0x50",
+      "dump": "101125-10735-01.dmp",
+      "params": [
+        "0x5",
+        "0x0",
+        "0x2",
+        "0x0"
+      ]
+    },
+    {
+      "time": "2025-10-11T18:00",
+      "code": "0x50",
+      "dump": "101125-10231-01.dmp",
+      "params": [
+        "0x6",
+        "0x0",
+        "0x2",
+        "0x0"
+      ]
+    },
+    {
+      "time": "2025-10-14T00:35",
+      "code": "0x0A",
+      "dump": "101425-18359-01.dmp",
+      "params": [
+        "0x7",
+        "0x0",
+        "0x2",
+        "0x0"
+      ]
+    },
+    {
+      "time": "2025-10-15T06:13",
+      "code": "0x0A",
+      "dump": "101525-17855-01.dmp",
+      "params": [
+        "0x8",
+        "0x0",
+        "0x2",
+        "0x0"
+      ]
+    }
+  ],
+  "system_events": [
+    {
+      "time": "2025-12-07T20:13",
+      "kind": "wer_bluescreen",
+      "code": "0x50",
+      "dump": "090725-9111-01.dmp",
+      "params": [
+        "0x1",
+        "0x0",
+        "0x2",
+        "0x0"
+      ],
+      "folder_time": "2025-09-07T10:52",
+      "repeat": 208
+    },
+    {
+      "time": "2025-12-07T20:13",
+      "kind": "wer_bluescreen",
+      "code": "0x50",
+      "dump": "090925-9359-01.dmp",
+      "params": [
+        "0x2",
+        "0x0",
+        "0x2",
+        "0x0"
+      ],
+      "folder_time": "2025-09-09T13:32",
+      "repeat": 208
+    },
+    {
+      "time": "2025-12-07T20:13",
+      "kind": "wer_bluescreen",
+      "code": "0x50",
+      "dump": "091125-9359-01.dmp",
+      "params": [
+        "0x3",
+        "0x0",
+        "0x2",
+        "0x0"
+      ],
+      "folder_time": "2025-09-11T15:05",
+      "repeat": 208
+    },
+    {
+      "time": "2025-12-07T20:13",
+      "kind": "wer_bluescreen",
+      "code": "0x50",
+      "dump": "101025-8479-01.dmp",
+      "params": [
+        "0x4",
+        "0x0",
+        "0x2",
+        "0x0"
+      ],
+      "folder_time": "2025-10-10T12:23",
+      "repeat": 208
+    },
+    {
+      "time": "2025-12-07T20:13",
+      "kind": "wer_bluescreen",
+      "code": "0x50",
+      "dump": "101125-10735-01.dmp",
+      "params": [
+        "0x5",
+        "0x0",
+        "0x2",
+        "0x0"
+      ],
+      "folder_time": "2025-10-11T17:57",
+      "repeat": 208
+    },
+    {
+      "time": "2025-12-07T20:13",
+      "kind": "wer_bluescreen",
+      "code": "0x50",
+      "dump": "101125-10231-01.dmp",
+      "params": [
+        "0x6",
+        "0x0",
+        "0x2",
+        "0x0"
+      ],
+      "folder_time": "2025-10-11T18:00",
+      "repeat": 208
+    },
+    {
+      "time": "2025-12-07T20:13",
+      "kind": "wer_bluescreen",
+      "code": "0x0A",
+      "dump": "101425-18359-01.dmp",
+      "params": [
+        "0x7",
+        "0x0",
+        "0x2",
+        "0x0"
+      ],
+      "folder_time": "2025-10-14T00:35",
+      "repeat": 208
+    },
+    {
+      "time": "2025-12-07T20:13",
+      "kind": "wer_bluescreen",
+      "code": "0x0A",
+      "dump": "101525-17855-01.dmp",
+      "params": [
+        "0x8",
+        "0x0",
+        "0x2",
+        "0x0"
+      ],
+      "folder_time": "2025-10-15T06:13",
+      "repeat": 208
+    },
+    {
+      "time": "2025-12-07T20:13",
+      "kind": "wer_bluescreen",
+      "code": "0x1E",
+      "dump": "061925-10607-01.dmp",
+      "params": [
+        "0xffffffffc0000005",
+        "0x0",
+        "0x8",
+        "0x0"
+      ],
+      "folder_time": "2025-06-19T12:05",
+      "repeat": 208
+    }
+  ],
+  "now": "2025-12-05T12:13",
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      {
+        "applied_at": "2025-08-23",
+        "ram": {
+          "freq": 3466,
+          "tcl": 18,
+          "trcd": 22,
+          "trp": 22,
+          "vdimm": 1.35
+        },
+        "cpu": {
+          "pbo": true
+        }
+      },
+      {
+        "applied_at": "2025-10-10",
+        "ram": {
+          "freq": 3466,
+          "fclk": 1733,
+          "tcl": 18,
+          "trcd": 22,
+          "trp": 22,
+          "tras": 42,
+          "vdimm": 1.35
+        },
+        "cpu": {
+          "pbo": true,
+          "co_all_core": -15,
+          "vsoc": 1.1
+        }
+      },
+      {
+        "applied_at": "2025-10-15T12:13",
+        "ram": {
+          "freq": 3466,
+          "fclk": 1733,
+          "tcl": 18,
+          "trcd": 22,
+          "trp": 22,
+          "tras": 42,
+          "vdimm": 1.35
+        },
+        "cpu": {
+          "pbo": false,
+          "co_all_core": 0,
+          "vsoc": 1.1
+        }
+      }
+    ]
+  },
+  "expect": {
+    "rules_hit": [
+      "settings-cpu-fixed"
+    ],
+    "rules_not_hit": [
+      "settings-cpu-onset",
+      "settings-multi-onset",
+      "settings-ram-onset"
+    ],
+    "effective": {
+      "crash-state-cpu-co-mild": 0
+    },
+    "scores": {
+      "cpu_instability": 40,
+      "memory_instability": -30
+    },
+    "features": {
+      "crash_count": 9,
+      "distinct_codes": 3,
+      "unmatched_crash_count": 1,
+      "prev_crash_count": 8,
+      "latest_crash_count": 0,
+      "latest_days": 51,
+      "onset_quiet_days": null
+    },
+    "report": {
+      "html_contains": [
+        "以下 1 次當機早於第一筆設定紀錄",
+        "另從錯誤報告找到 1 次較早的藍屏（2025-06-19），當時的設定未知，只計入總數與代碼",
+        "沒找到不代表沒發生過",
+        "；當時的設定未知）"
+      ],
+      "html_not_contains": [
+        "含與不含"
+      ]
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "name": "新欄位：兩邊都有 pbo_limits 且不同（auto→motherboard）時拆成兩組，改動後才開始當機，CPU 激進",
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      {
+        "applied_at": "2025-08-23",
+        "cpu": {
+          "pbo": true,
+          "pbo_limits": "auto"
+        }
+      },
+      {
+        "applied_at": "2025-09-22",
+        "cpu": {
+          "pbo": true,
+          "pbo_limits": "motherboard"
+        }
+      }
+    ]
+  },
+  "crashes": [
+    {
+      "time": "2025-09-24T10:13",
+      "code": "0x0A"
+    },
+    {
+      "time": "2025-09-26T10:13",
+      "code": "0x124"
+    }
+  ],
+  "now": "2025-09-27",
+  "expect": {
+    "rules_hit": [
+      "settings-cpu-onset"
+    ],
+    "features": {
+      "onset_cpu_direction": "aggressive",
+      "onset_diff": "pbo_limits auto→motherboard",
+      "onset_quiet_days": 30
+    }
+  }
+}

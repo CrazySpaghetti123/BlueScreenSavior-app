@@ -1,0 +1,41 @@
+{
+  "name": "硬體事件：早於第一次藍屏剛好 90 天的計分",
+  "live": true,
+  "coverage_from": "2024-12-23",
+  "events": [
+    {
+      "time": "2025-09-07T10:13",
+      "code": "0x50",
+      "dump": "a.dmp",
+      "params": [
+        "0x1",
+        "0x0",
+        "0x2",
+        "0x0"
+      ]
+    }
+  ],
+  "system_events": [
+    {
+      "time": "2025-06-09T10:13",
+      "kind": "kp41"
+    },
+    {
+      "time": "2025-06-09T10:13",
+      "kind": "e6008"
+    },
+    {
+      "time": "2025-06-09T10:13",
+      "kind": "whea18"
+    }
+  ],
+  "now": "2025-09-22",
+  "expect": {
+    "rules_hit": [
+      "whea-fatal-cpu"
+    ],
+    "features": {
+      "hw_reset_count": 1
+    }
+  }
+}

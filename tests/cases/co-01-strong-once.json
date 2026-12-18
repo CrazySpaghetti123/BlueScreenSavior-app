@@ -1,0 +1,78 @@
+{
+  "name": "每核心 CO：取最負的核心，只加一次 10 分；證據有分布，完整 HTML 有完整陣列，貼文版只有摘要",
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      {
+        "applied_at": "2025-09-22",
+        "cpu": {
+          "pbo": true,
+          "co_per_core": [
+            -25,
+            -20,
+            -20,
+            -15,
+            -25,
+            -20
+          ]
+        },
+        "note": "SECRET-NOTE",
+        "extra": {
+          "k": "SECRET-EXTRA"
+        }
+      }
+    ]
+  },
+  "crashes": [
+    {
+      "time": "2025-09-26T10:13",
+      "code": "0x50"
+    },
+    {
+      "time": "2025-09-29T10:13",
+      "code": "0x50"
+    }
+  ],
+  "now": "2025-10-06",
+  "expect": {
+    "top_cause": "cpu_instability",
+    "scores": {
+      "cpu_instability": 10,
+      "memory_instability": 0
+    },
+    "rules_hit": [
+      "crash-state-cpu-co-core-strong"
+    ],
+    "rules_not_hit": [
+      "crash-state-cpu-co-core-mild",
+      "crash-state-cpu-co-mild",
+      "crash-state-cpu-co-strong",
+      "settings-cpu-fixed"
+    ],
+    "effective": {
+      "crash-state-cpu-co-core-strong": 10
+    },
+    "features": {
+      "crash_cpu_co": null,
+      "crash_cpu_co_at": null,
+      "crash_cpu_co_core_min": -25,
+      "crash_cpu_co_core_dist": "共 6 核：-25×2、-20×3、-15×1",
+      "crash_cpu_co_core_at": "#1，2025-09-22 起，2 次當機"
+    },
+    "report": {
+      "html_contains": [
+        "每核心 Curve Optimizer 最低為 -25（共 6 核：-25×2、-20×3、-15×1），屬於激進的降壓",
+        "co_per_core -25,-20,-20,-15,-25,-20"
+      ],
+      "text_contains": [
+        "co_per_core 最低 -25",
+        "-25×2、-20×3、-15×1"
+      ],
+      "text_not_contains": [
+        "-25,-20,-20",
+        "SECRET-NOTE",
+        "SECRET-EXTRA"
+      ]
+    }
+  }
+}

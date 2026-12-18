@@ -1,0 +1,43 @@
+{
+  "name": "事件紀錄：和這批 dump 對不上（別台電腦）時完全不採用",
+  "crashes": [
+    {
+      "time": "2025-10-10T12:23",
+      "code": "0x50",
+      "dump": "a.dmp",
+      "params": [
+        "0xfffff903b71c2d3f",
+        "0x10",
+        "0xfffff903b71c2d3f",
+        "0x2"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "time": "2025-09-07T10:52",
+      "code": "0x124",
+      "dump": "b.dmp"
+    },
+    {
+      "time": "2025-10-10T12:24",
+      "code": "0x50",
+      "dump": "c.dmp",
+      "params": [
+        "0x1",
+        "0x2",
+        "0x3",
+        "0x4"
+      ]
+    }
+  ],
+  "expect": {
+    "rules_not_hit": [
+      "whea-124"
+    ],
+    "features": {
+      "crash_count": 1,
+      "event_only_count": 0
+    }
+  }
+}

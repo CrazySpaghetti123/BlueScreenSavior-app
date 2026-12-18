@@ -1,0 +1,59 @@
+{
+  "name": "全核與每核心的期間都有當機 → 只取最負的一個期間，只有一條 CO 規則命中",
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      {
+        "applied_at": "2025-08-23",
+        "cpu": {
+          "pbo": true,
+          "co_all_core": -15
+        }
+      },
+      {
+        "applied_at": "2025-09-22",
+        "cpu": {
+          "pbo": true,
+          "co_per_core": [
+            -10,
+            -28
+          ]
+        }
+      }
+    ]
+  },
+  "crashes": [
+    {
+      "time": "2025-08-27T10:13",
+      "code": "0x50"
+    },
+    {
+      "time": "2025-09-26T10:13",
+      "code": "0x50"
+    },
+    {
+      "time": "2025-09-29T10:13",
+      "code": "0x50"
+    }
+  ],
+  "now": "2025-10-06",
+  "expect": {
+    "scores": {
+      "cpu_instability": 10
+    },
+    "rules_hit": [
+      "crash-state-cpu-co-core-strong"
+    ],
+    "rules_not_hit": [
+      "crash-state-cpu-co-mild",
+      "crash-state-cpu-co-strong",
+      "crash-state-cpu-co-core-mild"
+    ],
+    "features": {
+      "crash_cpu_co": null,
+      "crash_cpu_co_core_min": -28,
+      "crash_cpu_co_core_at": "#2，2025-09-22 起，2 次當機",
+      "latest_cpu_direction": "mixed"
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "name": "硬體事件：最後一次改動後 10 天沒有藍屏但有硬體錯誤重開機，不判斷已改善",
+  "live": true,
+  "coverage_from": "2024-12-23",
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      {
+        "applied_at": "2025-08-23",
+        "cpu": {
+          "pbo": true,
+          "co_all_core": -30
+        }
+      },
+      {
+        "applied_at": "2025-09-22",
+        "cpu": {
+          "pbo": true,
+          "co_all_core": -10
+        }
+      }
+    ]
+  },
+  "events": [
+    {
+      "time": "2025-09-07T10:52",
+      "code": "0x50",
+      "dump": "a.dmp",
+      "params": [
+        "0x1",
+        "0x0",
+        "0x2",
+        "0x0"
+      ]
+    }
+  ],
+  "now": "2025-10-02",
+  "system_events": [
+    {
+      "time": "2025-09-26T10:13",
+      "kind": "kp41"
+    },
+    {
+      "time": "2025-09-26T10:13",
+      "kind": "e6008"
+    },
+    {
+      "time": "2025-09-26T10:13",
+      "kind": "whea18"
+    }
+  ],
+  "expect": {
+    "rules_not_hit": [
+      "settings-cpu-fixed",
+      "settings-ram-fixed"
+    ],
+    "report": {
+      "html_contains": [
+        "最後一次改動後仍有 1 次硬體錯誤造成的重開機（最近一次 2025-09-26），所以不判斷「改了之後就沒再當機」"
+      ]
+    }
+  }
+}

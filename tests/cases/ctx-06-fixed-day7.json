@@ -1,0 +1,54 @@
+{
+  "name": "快照脈絡：fixed 從次月 1 日起算：10-08 滿 7 天，命中且不寫假日期",
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      {
+        "applied_at": "2025-08-01",
+        "ram": {
+          "freq": 3466
+        }
+      },
+      {
+        "applied_at": "2025-09-01",
+        "date_precision": "month",
+        "ram": {
+          "freq": 3200
+        }
+      }
+    ]
+  },
+  "crashes": [
+    {
+      "time": "2025-08-05T10:00",
+      "code": "0x50"
+    },
+    {
+      "time": "2025-08-20T10:00",
+      "code": "0x50"
+    }
+  ],
+  "now": "2025-10-08",
+  "expect": {
+    "rules_hit": [
+      "settings-ram-fixed"
+    ],
+    "features": {
+      "latest_days": 7,
+      "latest_date": "2025-09（確切日期不確定，天數從該月結束後起算）"
+    },
+    "report": {
+      "html_contains": [
+        "2025-09（確切日期不確定，天數從該月結束後起算） 只把記憶體調保守",
+        "期間至少 31 天，2 次當機",
+        "期間至少 7 天（到現在），0 次當機"
+      ],
+      "html_not_contains": [
+        "2025-09-01"
+      ],
+      "text_not_contains": [
+        "2025-09-01"
+      ]
+    }
+  }
+}

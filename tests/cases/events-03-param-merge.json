@@ -1,0 +1,40 @@
+{
+  "name": "事件紀錄：dump 被改名時，以錯誤代碼＋4 個參數配對；參數全為 0 的事件不做內容配對",
+  "crashes": [
+    {
+      "time": "2025-10-10T12:23",
+      "code": "0x50",
+      "dump": "renamed.dmp",
+      "params": [
+        "0xfffff903b71c2d3f",
+        "0x10",
+        "0xfffff903b71c2d3f",
+        "0x2"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "time": "2025-10-10T12:24",
+      "code": "0x50",
+      "dump": "101025-8479-01.dmp",
+      "params": [
+        "0xfffff903b71c2d3f",
+        "0x10",
+        "0xfffff903b71c2d3f",
+        "0x2"
+      ]
+    },
+    {
+      "time": "2025-10-10T12:25",
+      "code": "0x50",
+      "dump": "other.dmp"
+    }
+  ],
+  "expect": {
+    "features": {
+      "crash_count": 2,
+      "event_only_count": 1
+    }
+  }
+}

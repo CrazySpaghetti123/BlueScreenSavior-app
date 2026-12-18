@@ -1,0 +1,49 @@
+{
+  "name": "新欄位：只把 PBO Limits 與 Boost Override 調回（Motherboard→Auto、+100→0）之後沒再當機，settings-cpu-fixed 觸發",
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      {
+        "applied_at": "2025-08-23",
+        "cpu": {
+          "pbo": true,
+          "pbo_limits": "Motherboard",
+          "boost_override": 100
+        }
+      },
+      {
+        "applied_at": "2025-09-22",
+        "cpu": {
+          "pbo": true,
+          "pbo_limits": "AUTO",
+          "boost_override": 0
+        }
+      }
+    ]
+  },
+  "crashes": [
+    {
+      "time": "2025-09-01T10:13",
+      "code": "0x50"
+    },
+    {
+      "time": "2025-09-11T10:13",
+      "code": "0x0A"
+    }
+  ],
+  "now": "2025-11-06",
+  "expect": {
+    "rules_hit": [
+      "settings-cpu-fixed"
+    ],
+    "rules_not_hit": [
+      "settings-cpu-onset"
+    ],
+    "features": {
+      "latest_cpu_direction": "conservative",
+      "latest_change_count": 1,
+      "latest_diff": "pbo_limits motherboard→auto、boost_override 100→0",
+      "prev_crash_count": 2
+    }
+  }
+}

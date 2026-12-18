@@ -1,0 +1,27 @@
+{
+  "name": "事件紀錄：直接分析系統 Minidump 資料夾時，即使沒有配對也採用事件紀錄",
+  "crashes": [
+    {
+      "time": "2025-10-10T12:23",
+      "code": "0x50",
+      "dump": "a.dmp"
+    }
+  ],
+  "events": [
+    {
+      "time": "2025-09-07T10:52",
+      "code": "0x124",
+      "dump": "b.dmp"
+    }
+  ],
+  "live": true,
+  "expect": {
+    "rules_hit": [
+      "whea-124"
+    ],
+    "features": {
+      "crash_count": 2,
+      "event_only_count": 1
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "snapshots": [
+    {
+      "applied_at": "2026-09-01"
+    },
+    {
+      "applied_at": "2026-10-01",
+      "date_precision": "month"
+    }
+  ]
+}

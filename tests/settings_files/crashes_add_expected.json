@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "crashes": [{
+      "time": "2026-11-03T20:00",
+      "code": "0x124",
+      "source": "memory",
+      "reported_module": "example.sys"
+    }]
+}

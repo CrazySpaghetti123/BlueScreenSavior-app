@@ -1,0 +1,5 @@
+{
+  "name": "構造特徵：反覆出現位元翻轉",
+  "features": { "dump_count": 3, "distinct_codes": 1, "all_fault_in_os": false, "bitflip_count": 2 },
+  "expect": { "top_cause": "memory_instability", "rules_hit": ["repeated-bitflip"], "rules_not_hit": ["mixed-codes-os"] }
+}

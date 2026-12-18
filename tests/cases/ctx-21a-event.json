@@ -1,0 +1,53 @@
+{
+  "name": "快照脈絡：重置後變激進，開始當機（有事件）",
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      {
+        "applied_at": "2025-09-22",
+        "cpu": {
+          "pbo": true,
+          "co_all_core": 0
+        }
+      },
+      {
+        "applied_at": "2025-10-06",
+        "cpu": {
+          "pbo": true,
+          "co_all_core": -20
+        },
+        "event": "bios_update_reset"
+      }
+    ]
+  },
+  "crashes": [
+    {
+      "time": "2025-10-11T10:13",
+      "code": "0x50"
+    }
+  ],
+  "now": "2025-10-13",
+  "expect": {
+    "rules_hit": [
+      "settings-cpu-onset"
+    ],
+    "scores": {
+      "cpu_instability": 40,
+      "memory_instability": -20,
+      "gpu_instability": 0
+    },
+    "features": {
+      "onset_event": "bios_update_reset"
+    },
+    "report": {
+      "html_contains": [
+        "2025-10-06 BIOS 更新重置後，記錄到的 CPU 設定變激進（co_all_core 0→-20），之後才開始當機，之前 14 天都沒有當機；也可能是新版 BIOS 本身的影響",
+        "事件：BIOS 更新重置"
+      ],
+      "html_not_contains": [
+        "只改了 CPU 設定",
+        "2025-10-06 只改了 CPU 設定"
+      ]
+    }
+  }
+}

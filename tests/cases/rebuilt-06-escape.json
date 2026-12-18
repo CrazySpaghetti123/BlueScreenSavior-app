@@ -1,0 +1,43 @@
+{
+  "name": "重建預覽：模組名稱與檔名含 HTML 特殊字元時跳脫",
+  "crashes": [
+    {
+      "time": "2025-09-26T21:47",
+      "code": "0x50",
+      "dump": "a&b.dmp",
+      "params": [
+        "0xfffff903b71c2d3f",
+        "0x10",
+        "0xfffff801002b89ce",
+        "0x0"
+      ],
+      "drivers": [
+        {
+          "name": "<script>x.sys",
+          "base": "0xfffff80100000000",
+          "size": "0x1000000"
+        }
+      ]
+    }
+  ],
+  "now": "2025-09-27",
+  "expect": {
+    "report": {
+      "html_contains": [
+        "*** 出錯模組：&lt;script&gt;x.sys\n",
+        "dump（a&amp;b.dmp）"
+      ],
+      "html_not_contains": [
+        "<script",
+        "<details class=\"rebuilt\"><summary>",
+        "證實",
+        "佐證"
+      ],
+      "text_not_contains": [
+        "藍屏重建預覽",
+        "*** STOP",
+        "重建的示意畫面"
+      ]
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "構造事實：未收錄的錯誤代碼 → 無法判斷",
+  "facts": {
+    "code": "0xEF",
+    "params": ["0xfffff90000123456", "0x0", "0x0", "0x0"],
+    "drivers": [
+      { "name": "ntoskrnl.exe", "base": "0xfffff80000000000", "size": "0x1450000" },
+      { "name": "hal.dll",      "base": "0xfffff80001800000", "size": "0x6000" },
+      { "name": "nvlddmkm.sys", "base": "0xfffff80010000000", "size": "0x5000000" }
+    ]
+  },
+  "expect": {
+    "top_cause": "none",
+    "features": { "code_name": null, "bitflip": false }
+  }
+}

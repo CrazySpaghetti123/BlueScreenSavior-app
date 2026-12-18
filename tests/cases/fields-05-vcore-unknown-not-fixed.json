@@ -1,0 +1,41 @@
+{
+  "name": "新欄位：只有 vcore 1.30→auto（方向不明）之後沒再當機，不算「調保守就好了」，settings-cpu-fixed 不觸發",
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      {
+        "applied_at": "2025-08-23",
+        "cpu": {
+          "vcore": 1.3
+        }
+      },
+      {
+        "applied_at": "2025-09-22",
+        "cpu": {
+          "vcore": "auto"
+        }
+      }
+    ]
+  },
+  "crashes": [
+    {
+      "time": "2025-09-01T10:13",
+      "code": "0x50"
+    },
+    {
+      "time": "2025-09-11T10:13",
+      "code": "0x0A"
+    }
+  ],
+  "now": "2025-11-06",
+  "expect": {
+    "rules_not_hit": [
+      "settings-cpu-fixed",
+      "settings-cpu-still"
+    ],
+    "features": {
+      "latest_cpu_direction": "unknown",
+      "latest_cpu_changed": true
+    }
+  }
+}

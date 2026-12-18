@@ -1,0 +1,43 @@
+{
+  "name": "硬體事件：41 的代碼為 0 時維持不正常關機",
+  "live": true,
+  "coverage_from": "2024-12-23",
+  "events": [
+    {
+      "time": "2025-09-07T10:52",
+      "code": "0x50",
+      "dump": "a.dmp",
+      "params": [
+        "0x1",
+        "0x0",
+        "0x2",
+        "0x0"
+      ]
+    }
+  ],
+  "system_events": [
+    {
+      "time": "2025-09-26T10:13",
+      "kind": "kp41",
+      "code": 0,
+      "params": [
+        "0x0",
+        "0xF",
+        "0x0",
+        "0xfffff80100001234"
+      ]
+    }
+  ],
+  "now": "2025-10-02",
+  "expect": {
+    "features": {
+      "crash_count": 1,
+      "hw_reset_count": 0
+    },
+    "report": {
+      "html_contains": [
+        "不正常關機（沒有藍屏紀錄，不計入當機；時間約略）"
+      ]
+    }
+  }
+}

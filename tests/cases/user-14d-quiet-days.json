@@ -1,0 +1,64 @@
+{
+  "name": "使用者補登：範圍跨過最後一次改動：平靜天數從隔天起算",
+  "crashes": [
+    {
+      "time": "2025-09-11T21:47",
+      "code": "0x50",
+      "dump": "091125-3111-01.dmp",
+      "params": [
+        "0x1",
+        "0x2",
+        "0x3",
+        "0x4"
+      ]
+    }
+  ],
+  "live": true,
+  "events": [
+    {
+      "time": "2025-09-11T21:47",
+      "code": "0x50",
+      "dump": "091125-3111-01.dmp",
+      "params": [
+        "0x1",
+        "0x2",
+        "0x3",
+        "0x4"
+      ]
+    }
+  ],
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      {
+        "applied_at": "2025-08-23",
+        "ram": {
+          "freq": 3200,
+          "tcl": 18
+        }
+      },
+      {
+        "applied_at": "2025-10-23T18:13",
+        "ram": {
+          "freq": 3466,
+          "tcl": 18
+        }
+      }
+    ]
+  },
+  "now": "2025-11-03T00:13",
+  "user_crashes": [
+    {
+      "time": "2025-10-23T18:23",
+      "code": "0x50",
+      "source": "photo"
+    }
+  ],
+  "expect": {
+    "features": {
+      "uncounted_crash_count": 1,
+      "latest_crash_count": 0,
+      "latest_days": 10
+    }
+  }
+}

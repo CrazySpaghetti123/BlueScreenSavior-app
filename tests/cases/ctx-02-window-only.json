@@ -1,0 +1,33 @@
+{
+  "name": "快照脈絡：只有窗口內的當機時，不產生當機期間加分",
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      {
+        "applied_at": "2025-09-01",
+        "date_precision": "month",
+        "cpu": {
+          "pbo": true,
+          "boost_override": 100
+        }
+      }
+    ]
+  },
+  "crashes": [
+    {
+      "time": "2025-09-20T10:00",
+      "code": "0x50"
+    }
+  ],
+  "now": "2025-10-11",
+  "expect": {
+    "rules_not_hit": [
+      "crash-state-cpu-boost"
+    ],
+    "features": {
+      "uncounted_crash_count": 1,
+      "latest_crash_count": 0,
+      "crash_cpu_boost": null
+    }
+  }
+}

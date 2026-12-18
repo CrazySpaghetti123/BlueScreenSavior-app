@@ -1,0 +1,5 @@
+{
+  "name": "構造特徵：多種錯誤代碼、都在內建模組",
+  "features": { "dump_count": 4, "distinct_codes": 3, "all_fault_in_os": true, "bitflip_count": 0, "top_third_party_count": 0 },
+  "expect": { "rules_hit": ["mixed-codes-os"], "rules_not_hit": ["repeated-bitflip", "repeated-driver"] }
+}

@@ -1,0 +1,65 @@
+{
+  "name": "當機期間設定：同樣的激進設定（Boost +100、CO -30）但那段期間零當機 → 不加分",
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      {
+        "applied_at": "2025-08-23",
+        "cpu": {
+          "pbo": true,
+          "boost_override": 100,
+          "co_all_core": -30
+        }
+      },
+      {
+        "applied_at": "2025-09-22",
+        "cpu": {
+          "pbo": true,
+          "boost_override": 0,
+          "co_all_core": 0
+        }
+      }
+    ]
+  },
+  "crashes": [
+    {
+      "time": "2025-09-26T10:13",
+      "code": "0x50"
+    },
+    {
+      "time": "2025-09-29T10:13",
+      "code": "0x50"
+    }
+  ],
+  "now": "2025-10-06",
+  "expect": {
+    "rules_not_hit": [
+      "crash-state-cpu-boost",
+      "crash-state-cpu-co-mild",
+      "crash-state-cpu-co-strong",
+      "crash-state-ram-profile",
+      "crash-state-gpu-oc",
+      "crash-state-gpu-undervolt"
+    ],
+    "effective": {
+      "crash-state-cpu-boost": 0,
+      "crash-state-cpu-co-mild": 0,
+      "crash-state-cpu-co-strong": 0,
+      "crash-state-ram-profile": 0,
+      "crash-state-gpu-oc": 0,
+      "crash-state-gpu-undervolt": 0
+    },
+    "features": {
+      "crash_cpu_boost": null,
+      "crash_cpu_boost_at": null,
+      "crash_cpu_co": null,
+      "crash_cpu_co_at": null,
+      "crash_ram_profile": null,
+      "crash_ram_profile_at": null,
+      "crash_gpu_oc": null,
+      "crash_gpu_oc_at": null,
+      "crash_gpu_undervolt": null,
+      "crash_gpu_undervolt_at": null
+    }
+  }
+}

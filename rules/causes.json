@@ -1,0 +1,62 @@
+{
+  "_note": "固定的原因分類。建議只寫在這裡，不寫在規則裡。levels 為信心等級門檻（分數 >= high 為高、>= medium 為中、> 0 為低）。",
+  "levels": { "high": 60, "medium": 30 },
+  "causes": [
+    {
+      "id": "memory_instability",
+      "name": { "zh-TW": "記憶體不穩定（超頻／XMP／EXPO）", "en": "Unstable memory (overclock / XMP / EXPO)" },
+      "advice": {
+        "zh-TW": "1. 先把記憶體退回 XMP／EXPO 預設值，或 JEDEC 預設頻率，觀察是否還會當機\n2. 用 TestMem5（建議 anta777 extreme 設定檔）或 Karhu 跑 1 小時以上\n3. 確認穩定後，一次只調整一個參數（頻率、時序或電壓），每次調整都重新測試",
+        "en": "1. Revert memory to XMP/EXPO defaults (or JEDEC) and see if crashes stop\n2. Run TestMem5 (anta777 extreme profile) or Karhu for 1+ hour\n3. Once stable, change one parameter at a time (frequency, timings, or voltage) and re-test after each change"
+      }
+    },
+    {
+      "id": "cpu_instability",
+      "name": { "zh-TW": "CPU 不穩定（PBO／Curve Optimizer／降壓）", "en": "Unstable CPU (PBO / Curve Optimizer / undervolt)" },
+      "advice": {
+        "zh-TW": "1. 先關閉 PBO 與 Curve Optimizer，或把 CO 數值調保守一點（例如 −30 改成 −15），觀察是否還會當機\n2. 用 OCCT（CPU，小資料集）或 CoreCycler 逐核測試，找出不穩定的核心\n3. 記憶體和 CPU 都有超頻時，先把其中一邊恢復預設，才能確定是哪一邊的問題",
+        "en": "1. Disable PBO and Curve Optimizer, or make CO less aggressive (e.g. -30 to -15), and see if crashes stop\n2. Use OCCT (CPU, small data set) or CoreCycler to test each core\n3. If both memory and CPU are overclocked, revert one side first to isolate the cause"
+      }
+    },
+    {
+      "id": "gpu_instability",
+      "name": { "zh-TW": "顯示卡超頻不穩定（核心／記憶體 offset、功耗上限）", "en": "Unstable GPU overclock (core / memory offset, power limit)" },
+      "advice": {
+        "zh-TW": "1. 先把顯示卡超頻還原成預設值（MSI Afterburner 按 Reset），觀察是否還會當機\n2. 用 OCCT（3D 自適應）或 3DMark 壓力測試搭配常玩的遊戲測試，核心與記憶體 offset 分開調整\n3. 確認電源供應器能應付提高功耗上限後的瞬間功耗",
+        "en": "1. Reset the GPU overclock to defaults (e.g. Reset in MSI Afterburner) and see if crashes stop\n2. Test with OCCT (3D adaptive) or 3DMark stress tests plus your usual games; tune core and memory offsets separately\n3. Make sure the PSU can handle transient spikes at the raised power limit"
+      }
+    },
+    {
+      "id": "driver",
+      "name": { "zh-TW": "特定驅動程式有問題", "en": "Faulty driver" },
+      "advice": {
+        "zh-TW": "1. 到該驅動程式的官方網站更新到最新版；如果最近剛更新過，改成退回舊版\n2. 顯示卡驅動程式可以先用 DDU 完整移除後再重新安裝\n3. 不需要的硬體監控、RGB、超頻工具（常見的有 RTCore64、gdrv 類）可以先移除測試",
+        "en": "1. Update the driver from the vendor; if recently updated, roll back\n2. For GPU drivers, clean-uninstall with DDU and reinstall\n3. Temporarily remove monitoring / RGB / OC utilities (e.g. RTCore64, gdrv) you don't need"
+      }
+    },
+    {
+      "id": "storage",
+      "name": { "zh-TW": "儲存裝置（SSD／硬碟）問題", "en": "Storage (SSD / HDD) problem" },
+      "advice": {
+        "zh-TW": "1. 用 CrystalDiskInfo 檢查健康狀態\n2. 更新 SSD 韌體與主機板晶片組驅動程式\n3. 重新插拔排線或 M.2 插槽",
+        "en": "1. Check drive health with CrystalDiskInfo\n2. Update SSD firmware and chipset drivers\n3. Reseat cables or the M.2 drive"
+      }
+    },
+    {
+      "id": "thermal_power",
+      "name": { "zh-TW": "過熱或供電不足", "en": "Overheating or insufficient power" },
+      "advice": {
+        "zh-TW": "1. 用 HWiNFO 監看 CPU、GPU 溫度與各組電壓\n2. 檢查散熱器是否安裝確實、風扇是否正常轉動\n3. 確認電源供應器的瓦數足夠，且沒有老化",
+        "en": "1. Monitor CPU/GPU temperatures and voltages with HWiNFO\n2. Check cooler mounting and fans\n3. Make sure the PSU has enough wattage and isn't aging"
+      }
+    },
+    {
+      "id": "system_files",
+      "name": { "zh-TW": "系統檔案或軟體損毀", "en": "Corrupted system files or software" },
+      "advice": {
+        "zh-TW": "1. 以系統管理員身分執行 sfc /scannow\n2. 執行 DISM /Online /Cleanup-Image /RestoreHealth\n3. 留意最近安裝的軟體或 Windows 更新",
+        "en": "1. Run sfc /scannow as administrator\n2. Run DISM /Online /Cleanup-Image /RestoreHealth\n3. Review recently installed software or Windows updates"
+      }
+    }
+  ]
+}

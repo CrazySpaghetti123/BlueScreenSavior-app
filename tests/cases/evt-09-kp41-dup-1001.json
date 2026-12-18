@@ -1,0 +1,37 @@
+{
+  "name": "硬體事件：41 附帶代碼和 Event 1001 重複，只算一次",
+  "live": true,
+  "coverage_from": "2024-12-23",
+  "events": [
+    {
+      "time": "2025-09-26T10:13",
+      "code": "0x0A",
+      "dump": "a.dmp"
+    }
+  ],
+  "system_events": [
+    {
+      "time": "2025-09-26T10:13",
+      "kind": "kp41",
+      "code": 10,
+      "params": [
+        "0x0",
+        "0xF",
+        "0x0",
+        "0xfffff80100001234"
+      ]
+    }
+  ],
+  "now": "2025-10-02",
+  "expect": {
+    "features": {
+      "crash_count": 1
+    },
+    "report": {
+      "html_not_contains": [
+        "Kernel-Power 41",
+        "不正常關機（"
+      ]
+    }
+  }
+}

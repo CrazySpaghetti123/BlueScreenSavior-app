@@ -1,0 +1,18 @@
+{
+  "name": "設定邊界：拉頻率＋放寬時序＋加電壓算激進；之後只放寬時序算保守",
+  "settings": {
+    "version": 1,
+    "snapshots": [
+      { "applied_at": "2025-09-22", "ram": { "freq": 3200, "tcl": 16, "vdimm": 1.35 } },
+      { "applied_at": "2025-10-01", "ram": { "freq": 3466, "tcl": 18, "vdimm": 1.40 } },
+      { "applied_at": "2025-10-11", "ram": { "freq": 3466, "tcl": 20, "vdimm": 1.40 } }
+    ]
+  },
+  "crashes": [ { "time": "2025-10-03T10:13", "code": "0x50" } ],
+  "now": "2025-10-12",
+  "expect": {
+    "rules_hit": ["settings-ram-onset"],
+    "rules_not_hit": ["settings-ram-fixed"],
+    "features": { "onset_ram_direction": "aggressive", "latest_ram_direction": "conservative", "latest_days": 1, "latest_diff": "tcl 18→20" }
+  }
+}

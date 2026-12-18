@@ -1,0 +1,42 @@
+{
+  "name": "重建預覽：0x124 沒有出錯位址參數",
+  "crashes": [
+    {
+      "time": "2025-09-26T21:47",
+      "code": "0x124",
+      "params": [
+        "0x0",
+        "0xffffa00000001000",
+        "0xb2000000",
+        "0x175"
+      ],
+      "drivers": [
+        {
+          "name": "ntoskrnl.exe",
+          "base": "0xfffff80100000000",
+          "size": "0x1000000"
+        }
+      ]
+    }
+  ],
+  "now": "2025-09-27",
+  "expect": {
+    "report": {
+      "html_contains": [
+        "*** 出錯模組：（這個代碼沒有提供出錯位址）",
+        "<dt>參數 1</dt><dd>錯誤來源類型</dd>"
+      ],
+      "html_not_contains": [
+        "出錯位址 0x",
+        "<details class=\"rebuilt\"><summary>",
+        "證實",
+        "佐證"
+      ],
+      "text_not_contains": [
+        "藍屏重建預覽",
+        "*** STOP",
+        "重建的示意畫面"
+      ]
+    }
+  }
+}
