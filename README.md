@@ -2,17 +2,50 @@
 
 把 Windows 藍屏（BSOD）的 minidump 翻成白話：可能原因、信心程度、和你改過的超頻設定有什麼關係，以及下一步怎麼做。
 
+## [⬇ 下載 BlueScreenSavior.exe（v0.11.0）](https://github.com/CrazySpaghetti123/BlueScreenSavior-app/releases/download/v0.11.0/BlueScreenSavior.exe)
+
+免安裝，下載後雙擊就能用。需要 64 位元的 Windows 10 或 11。所有分析都在你的電腦上進行，不會上傳資料。
+
+[Release 說明與 SHA-256](https://github.com/CrazySpaghetti123/BlueScreenSavior-app/releases/tag/v0.11.0)　·　[完整版 zip（含命令列版）](https://github.com/CrazySpaghetti123/BlueScreenSavior-app/releases/download/v0.11.0/BlueScreenSavior-0.11.0.zip)
+
+![藍屏翻譯機的診斷報告畫面：列出最可能的原因與信心程度、判斷依據，以及建議的下一步](assets/screenshot-report-sample.png)
+
+*畫面使用虛構的範例資料，並非真實的當機紀錄。*
+
 目前版本：0.11.0（報告附錄的「工具版本」也會顯示）
+
+## 快速開始
+
+1. **下載**上面的 `BlueScreenSavior.exe`，放在哪個資料夾都可以。
+2. **雙擊開啟**。出現「Windows 已保護您的電腦」時，請看下方的[下載與開啟](#下載與開啟)。
+3. **等待診斷完成**。程式會自動分析這台電腦的當機紀錄，顯示可能原因、信心程度和建議的下一步。
+4. **想得到完整分析**，按「以系統管理員身分重新啟動」。一般權限讀不到 dump，只能用 Windows 事件紀錄判斷，信心較低。
+5. **有超頻或改過 BIOS 設定**，按「設定紀錄」記下每次的改動，程式才能判斷哪次改動後開始不穩。
+6. **要到論壇求助**，按「匯出報告…」，貼上已去識別化的文字版。完整報告（HTML）含有個人資訊，分享前請先確認。
+
+診斷結果是依當機紀錄推測的可能原因，不是確定結論。建議一次只改一項設定，再觀察是否改善。
+
+| 遇到的情況 | 怎麼做 |
+|---|---|
+| Windows 跳出 SmartScreen 警告 | 程式沒有數位簽章。先核對 SHA-256，再決定要不要執行，步驟見[下載與開啟](#下載與開啟) |
+| 畫面說沒有 WebView2 Runtime | 仍可診斷和匯出報告。要編輯設定紀錄或補登藍屏，按「下載 WebView2 Runtime」開啟微軟官方網頁，安裝 Evergreen 版本後重新開啟程式 |
+| 想知道資料存在哪裡 | 一般在 `%LOCALAPPDATA%\BlueScreenSavior\`，報告在「文件」的 `BSOD-Reports\`。按「說明」可以看到實際位置，詳見[你的資料放在哪裡](#你的資料放在哪裡) |
 
 ## 下載與開啟
 
-只需要一個檔案：**下載 `BlueScreenSavior.exe`，雙擊就能用**，放在哪個資料夾都可以，不用安裝。需要 64 位元的 Windows 10 或 11。
+一般使用者只需要 `BlueScreenSavior.exe` 這一個檔案。
 
 另有完整版 `BlueScreenSavior-<版本>.zip`，多了命令列程式 `diagnose.exe` 與可以修改的規則檔，一般使用者不需要。
 
-**第一次開啟可能出現「Windows 已保護您的電腦」**：這個程式沒有數位簽章，Windows 對不常見的下載檔都會這樣提醒。請先確認檔案來自你信任的下載頁，並核對下載頁公布的 SHA-256（在 PowerShell 執行 `Get-FileHash BlueScreenSavior.exe`），再決定要不要按「其他資訊 → 仍要執行」。開啟「智慧型應用程式控制」的 Windows 11 可能會直接封鎖，不提供執行的選項；請不要為了這個程式關閉防護。
+**第一次開啟可能出現「Windows 已保護您的電腦」**：這個程式沒有數位簽章，Windows 對不常見的下載檔都會這樣提醒。
 
-## 使用方式
+1. 確認檔案是從本專案的 [Release 頁面](https://github.com/CrazySpaghetti123/BlueScreenSavior-app/releases/tag/v0.11.0)下載的。
+2. 在檔案所在的資料夾開啟 PowerShell，執行 `Get-FileHash BlueScreenSavior.exe`，和 Release 頁面的 SHA-256 比對（大小寫不影響）。
+3. 相符而且你願意執行時，按「其他資訊」→「仍要執行」。
+
+開啟「智慧型應用程式控制」的 Windows 11 可能會直接封鎖，不提供執行的選項；請不要為了這個程式關閉防護。
+
+## 功能說明
 
 視窗開啟後會自動分析系統的 `C:\Windows\Minidump`，顯示診斷報告。
 
